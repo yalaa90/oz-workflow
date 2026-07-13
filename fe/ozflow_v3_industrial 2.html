@@ -1,0 +1,1162 @@
+
+<style>
+:root{
+  --oz-bg:#0D1117;--oz-surface:#161B22;--oz-card:#1C2230;--oz-border:#21293A;
+  --oz-accent:#0EA5E9;--oz-green:#10B981;--oz-red:#EF4444;--oz-amber:#F59E0B;
+  --oz-orange:#F97316;--oz-purple:#8B5CF6;--oz-text:#E6EDF3;--oz-muted:#8B949E;
+  --oz-sub:#6E7681;--oz-teal:#06B6D4;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:var(--oz-bg);color:var(--oz-text);font-size:12px;overflow:hidden;height:100vh;min-height:100vh}
+#root{display:flex;height:100vh;min-height:100vh;overflow:hidden}
+.sidebar{width:200px;background:var(--oz-surface);border-right:1px solid var(--oz-border);display:flex;flex-direction:column;flex-shrink:0;height:100vh;min-height:100vh;overflow:hidden}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.topbar{height:42px;background:var(--oz-surface);border-bottom:1px solid var(--oz-border);display:flex;align-items:center;justify-content:space-between;padding:0 16px;flex-shrink:0}
+.content{flex:1;overflow-y:auto;padding:14px;background:var(--oz-bg)}
+nav a{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:5px;cursor:pointer;font-size:11px;color:var(--oz-muted);text-decoration:none;margin:1px 6px;transition:all .15s;white-space:nowrap}
+nav a:hover{background:rgba(14,165,233,.08);color:var(--oz-text)}
+nav a.active{background:rgba(14,165,233,.15);color:var(--oz-accent);font-weight:600}
+.card{background:var(--oz-card);border:1px solid var(--oz-border);border-radius:7px;padding:14px}
+.card-sm{background:var(--oz-surface);border:1px solid var(--oz-border);border-radius:6px;padding:10px}
+.lbl{font-size:9px;color:var(--oz-muted);text-transform:uppercase;letter-spacing:.8px;font-weight:600;margin-bottom:3px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.kpi{background:var(--oz-card);border:1px solid var(--oz-border);border-radius:7px;padding:12px;position:relative;overflow:hidden}
+.kpi-bar{position:absolute;top:0;left:0;width:3px;height:100%}
+.kpi-val{font-size:22px;font-weight:700;font-family:monospace;color:var(--oz-text)}
+.btn{border:none;border-radius:4px;padding:5px 11px;cursor:pointer;font-weight:600;font-size:11px;transition:opacity .15s}
+.btn:hover{opacity:.82}
+.btn-g{background:rgba(16,185,129,.15);border:1px solid #10B98160;color:#10B981}
+.btn-r{background:rgba(239,68,68,.15);border:1px solid #EF444460;color:#EF4444}
+.btn-a{background:rgba(14,165,233,.15);border:1px solid #0EA5E960;color:#0EA5E9}
+.btn-am{background:rgba(245,158,11,.15);border:1px solid #F59E0B60;color:#F59E0B}
+.btn-or{background:rgba(249,115,22,.15);border:1px solid #F9731660;color:#F97316}
+.btn-mu{background:rgba(33,41,58,.8);border:1px solid var(--oz-border);color:var(--oz-muted)}
+.badge{display:inline-block;padding:2px 7px;border-radius:3px;font-size:9px;font-weight:700;font-family:monospace;white-space:nowrap}
+.sh{font-size:15px;font-weight:700;color:var(--oz-text);margin-bottom:3px}
+.sh-sub{font-size:10px;color:var(--oz-sub);margin-bottom:14px}
+.tag{display:inline-block;padding:1px 6px;border-radius:3px;font-size:9px;font-weight:600;border:1px solid;margin:1px 2px}
+table{width:100%;border-collapse:collapse}
+th{padding:7px 10px;text-align:left;font-size:9px;color:var(--oz-muted);text-transform:uppercase;letter-spacing:.6px;border-bottom:1px solid var(--oz-border);white-space:nowrap}
+td{padding:7px 10px;font-size:11px;color:var(--oz-sub);border-bottom:1px solid rgba(33,41,58,.5)}
+tr:hover td{background:rgba(14,165,233,.04)}
+select,input{background:var(--oz-surface);border:1px solid var(--oz-border);color:var(--oz-text);padding:6px 9px;border-radius:4px;font-size:11px}
+.impact-card{border-radius:7px;padding:10px 12px}
+.progress{background:var(--oz-border);border-radius:99px;height:4px;overflow:hidden}
+.prog-fill{height:100%;border-radius:99px}
+.alert-band{border-radius:6px;padding:8px 12px;margin-bottom:10px;font-size:11px}
+</style>
+
+<div id="root">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div style="padding:12px 10px 8px;border-bottom:1px solid var(--oz-border)">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+      <div style="width:28px;height:28px;background:linear-gradient(135deg,#0EA5E9,#10B981);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#0D1117">OZ</div>
+      <div>
+        <div style="font-weight:700;font-size:13px;color:var(--oz-text);letter-spacing:-.4px">OZ-Flow</div>
+        <div style="font-size:8px;color:var(--oz-sub);letter-spacing:.4px;text-transform:uppercase">Workflow Intelligence</div>
+      </div>
+    </div>
+    <div style="background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:4px;padding:4px 8px;margin-bottom:6px">
+      <div style="font-size:9px;color:#F59E0B;font-weight:700">Geyoushi Motors</div>
+      <div style="font-size:8px;color:var(--oz-sub)">Machinery Factory</div>
+    </div>
+    <div id="role-badge" style="border-radius:4px;padding:4px 8px;font-size:9px;font-weight:700"></div>
+  </div>
+  <nav id="sidebar-nav" style="flex:1;padding:5px 0;overflow-y:auto"></nav>
+  <div style="padding:8px 10px;border-top:1px solid var(--oz-border)">
+    <button onclick="logout()" class="btn btn-mu" style="width:100%;margin-bottom:3px">↩ Switch Role</button>
+    <div style="font-size:8px;color:var(--oz-sub);text-align:center">v2.0 · © 2026 Geyoushi Motors</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:7px">
+      <span style="color:#F59E0B;font-size:10px;font-weight:600">Geyoushi Motors — Machinery Factory</span>
+      <span style="color:var(--oz-border)">|</span>
+      <span style="color:var(--oz-sub);font-size:10px">Metal Parts Supply for Bus Assembly</span>
+      <span style="color:var(--oz-border)">›</span>
+      <span id="page-label" style="color:var(--oz-text);font-size:11px;font-weight:600"></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div style="font-size:9px;color:var(--oz-muted);background:var(--oz-surface);padding:3px 8px;border-radius:4px">Morning Shift · 06 Jun 2026</div>
+      <div style="position:relative">
+        <button onclick="document.getElementById('nf').style.display=document.getElementById('nf').style.display==='block'?'none':'block'" class="btn btn-mu" style="padding:4px 8px;font-size:11px">
+          🔔 <span style="background:#EF4444;color:#fff;border-radius:99px;font-size:8px;padding:1px 5px;font-weight:700">4</span>
+        </button>
+        <div id="nf" style="display:none;position:absolute;right:0;top:32px;background:var(--oz-surface);border:1px solid var(--oz-border);border-radius:7px;width:300px;z-index:99;box-shadow:0 4px 20px rgba(0,0,0,.5)">
+          <div style="padding:8px 12px;border-bottom:1px solid var(--oz-border);font-weight:700;font-size:11px">Notifications</div>
+          <div style="padding:8px 12px;border-bottom:1px solid rgba(33,41,58,.5);display:flex;gap:7px"><span style="color:#EF4444;font-size:10px;margin-top:1px">●</span><div style="font-size:10px;color:var(--oz-text)">WO-0142 Grinding delay 3.5h — GB-12 at risk<div style="font-size:9px;color:var(--oz-sub);margin-top:1px">2 min ago</div></div></div>
+          <div style="padding:8px 12px;border-bottom:1px solid rgba(33,41,58,.5);display:flex;gap:7px"><span style="color:#F97316;font-size:10px;margin-top:1px">●</span><div style="font-size:10px;color:var(--oz-text)">CNC-B01 stoppage — 4th today — cascade alert<div style="font-size:9px;color:var(--oz-sub);margin-top:1px">18 min ago</div></div></div>
+          <div style="padding:8px 12px;border-bottom:1px solid rgba(33,41,58,.5);display:flex;gap:7px"><span style="color:#F59E0B;font-size:10px;margin-top:1px">●</span><div style="font-size:10px;color:var(--oz-text)">Welding fixture shortage — 3 WOs on hold<div style="font-size:9px;color:var(--oz-sub);margin-top:1px">34 min ago</div></div></div>
+          <div style="padding:8px 12px;display:flex;gap:7px"><span style="color:#0EA5E9;font-size:10px;margin-top:1px">●</span><div style="font-size:10px;color:var(--oz-text)">WO-0144 arrived at QC — awaiting inspection<div style="font-size:9px;color:var(--oz-sub);margin-top:1px">1 hr ago</div></div></div>
+        </div>
+      </div>
+      <div id="role-topbadge" style="font-size:9px;padding:3px 8px;border-radius:4px;font-weight:700"></div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content" id="pages">
+
+    <!-- ===== LOGIN ===== -->
+    <div id="pg-login" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:500px">
+      <div style="width:48px;height:48px;background:linear-gradient(135deg,#0EA5E9,#10B981);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#0D1117;margin-bottom:10px">OZ</div>
+      <div style="font-weight:700;font-size:22px;color:var(--oz-text);letter-spacing:-1px;margin-bottom:4px">OZ-Flow</div>
+      <div style="font-size:9px;color:var(--oz-sub);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px">Production Workflow Intelligence</div>
+      <div style="background:var(--oz-card);border:1px solid var(--oz-border);border-radius:7px;padding:6px 20px;margin-bottom:20px;font-size:11px">
+        <span style="color:#F59E0B;font-weight:700">Geyoushi Motors</span><span style="color:var(--oz-muted)"> — Machinery Factory · Metal Parts Supply for Bus Assembly</span>
+      </div>
+      <div style="font-size:11px;color:var(--oz-muted);margin-bottom:14px">Select your role to access the platform:</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:800px;width:100%" id="role-grid"></div>
+    </div>
+
+    <!-- ===== DASHBOARD ===== -->
+    <div id="pg-dashboard" style="display:none">
+      <div class="sh">Executive Dashboard</div>
+      <div class="sh-sub">Geyoushi Motors Machinery Factory — Production Workflow Intelligence · 06 Jun 2026</div>
+
+      <!-- Impact row -->
+      <div class="g5" style="margin-bottom:12px">
+        <div class="impact-card" style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25)"><div style="font-size:13px;margin-bottom:3px">🚌</div><div style="font-size:17px;font-weight:700;color:#EF4444;font-family:monospace">3.5 hrs</div><div style="font-size:9px;color:var(--oz-text);font-weight:600;margin-top:3px">GB-12 Assembly Risk</div><div style="font-size:8px;color:var(--oz-sub)">WO-0142 at Grinding</div></div>
+        <div class="impact-card" style="background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.25)"><div style="font-size:13px;margin-bottom:3px">📦</div><div style="font-size:17px;font-weight:700;color:#F97316;font-family:monospace">5 batches</div><div style="font-size:9px;color:var(--oz-text);font-weight:600;margin-top:3px">WH→Prod Gap Exceeded</div><div style="font-size:8px;color:var(--oz-sub)">Avg 95 min vs 30 target</div></div>
+        <div class="impact-card" style="background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25)"><div style="font-size:13px;margin-bottom:3px">⚙</div><div style="font-size:17px;font-weight:700;color:#F59E0B;font-family:monospace">4 events</div><div style="font-size:9px;color:var(--oz-text);font-weight:600;margin-top:3px">CNC Stoppages Today</div><div style="font-size:8px;color:var(--oz-sub)">CNC-B01 cascade</div></div>
+        <div class="impact-card" style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25)"><div style="font-size:13px;margin-bottom:3px">🔴</div><div style="font-size:17px;font-weight:700;color:#EF4444;font-family:monospace">4 delayed</div><div style="font-size:9px;color:var(--oz-text);font-weight:600;margin-top:3px">Grinding Overload</div><div style="font-size:8px;color:var(--oz-sub)">Blocking QC queue</div></div>
+        <div class="impact-card" style="background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.25)"><div style="font-size:13px;margin-bottom:3px">🔧</div><div style="font-size:17px;font-weight:700;color:#8B5CF6;font-family:monospace">3 WOs</div><div style="font-size:9px;color:var(--oz-text);font-weight:600;margin-top:3px">Fixture Shortage</div><div style="font-size:8px;color:var(--oz-sub)">Welding jigs missing</div></div>
+      </div>
+
+      <!-- Alert -->
+      <div class="alert-band" style="background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.25);margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:7px;margin-bottom:7px"><span style="color:#EF4444;font-weight:700;font-size:11px">⚠ CRITICAL ALERTS</span><span style="background:#EF4444;color:#fff;border-radius:99px;padding:1px 6px;font-size:9px;font-weight:700">4</span></div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div style="font-size:10px;color:var(--oz-sub)"><span style="color:#EF4444">●</span> WO-2026-0142 — Grinding overload — 3.5h delay — City Bus GB-12 final assembly at risk</div>
+          <div style="font-size:10px;color:var(--oz-sub)"><span style="color:#F97316">●</span> CNC-B01 — 4 stoppages today — setup cascade delaying Welding and Grinding downstream</div>
+          <div style="font-size:10px;color:var(--oz-sub)"><span style="color:#F59E0B">●</span> Welding fixture shortage — jigs WJ-04, WJ-07, WJ-09 missing — 3 orders on hold (45 min avg)</div>
+          <div style="font-size:10px;color:var(--oz-sub)"><span style="color:#F59E0B">●</span> WH-to-production gap exceeded 90 min on 5 batches — forklift availability issue</div>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="g4" style="margin-bottom:12px">
+        <div class="kpi"><div class="kpi-bar" style="background:#0EA5E9"></div><div style="padding-left:8px"><div class="lbl">Active Work Orders</div><div class="kpi-val">12</div><div style="font-size:9px;color:#10B981;margin-top:2px">▲ 2 vs yesterday</div></div></div>
+        <div class="kpi"><div class="kpi-bar" style="background:#10B981"></div><div style="padding-left:8px"><div class="lbl">Completed Today</div><div class="kpi-val">3</div><div style="font-size:9px;color:#EF4444;margin-top:2px">▼ 1 vs yesterday</div></div></div>
+        <div class="kpi"><div class="kpi-bar" style="background:#EF4444"></div><div style="padding-left:8px"><div class="lbl">Delayed Orders</div><div class="kpi-val">4</div><div style="font-size:9px;color:#EF4444;margin-top:2px">▲ 1 vs yesterday</div></div></div>
+        <div class="kpi"><div class="kpi-bar" style="background:#F59E0B"></div><div style="padding-left:8px"><div class="lbl">On-Time Rate</div><div class="kpi-val">68<span style="font-size:13px">%</span></div><div style="font-size:9px;color:#EF4444;margin-top:2px">▼ 5% · Target 85%</div></div></div>
+        <div class="kpi"><div class="kpi-bar" style="background:#8B5CF6"></div><div style="padding-left:8px"><div class="lbl">Avg Cycle Time</div><div class="kpi-val">8.4<span style="font-size:11px">h</span></div><div style="font-size:9px;color:var(--oz-sub);margin-top:2px">Target: 7.0 hrs</div></div></div>
+        <div class="kpi"><div class="kpi-bar" style="background:#EF4444"></div><div style="padding-left:8px"><div class="lbl">Top Bottleneck</div><div style="font-size:14px;font-weight:700;color:var(--oz-text);margin-top:2px">Grinding</div><div style="font-size:9px;color:var(--oz-sub);margin-top:1px">4 delayed batches</div></div></div>
+        <div class="kpi"><div class="kpi-bar" style="background:#EF4444"></div><div style="padding-left:8px"><div class="lbl">WH→Prod Gap</div><div class="kpi-val">95<span style="font-size:11px">m</span></div><div style="font-size:9px;color:var(--oz-sub);margin-top:2px">Target: 30 min</div></div></div>
+        <div class="kpi"><div class="kpi-bar" style="background:#F59E0B"></div><div style="padding-left:8px"><div class="lbl">Machine Util.</div><div class="kpi-val">72<span style="font-size:11px">%</span></div><div style="font-size:9px;color:var(--oz-sub);margin-top:2px">Fleet average</div></div></div>
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="g2" style="margin-bottom:12px">
+        <div class="card">
+          <div class="lbl" style="margin-bottom:8px">Planned vs Actual Production — Weekly</div>
+          <div style="position:relative;height:160px"><canvas id="ch-pva" role="img" aria-label="Bar chart planned vs actual production weekly">Planned: 18,20,22,19,21,16. Actual: 14,17,19,15,18,14.</canvas></div>
+        </div>
+        <div class="card">
+          <div class="lbl" style="margin-bottom:8px">Delay Reasons Breakdown</div>
+          <div style="display:flex;gap:10px;align-items:center">
+            <div style="position:relative;height:140px;width:140px;flex-shrink:0"><canvas id="ch-delay" role="img" aria-label="Pie chart delay reasons">Material Handling 28%, Machine Setup 22%, Missing Fixture 18%, Station Overload 15%, Rework 12%, Other 5%.</canvas></div>
+            <div id="delay-legend" style="font-size:9px;color:var(--oz-muted)"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2 -->
+      <div class="g2" style="margin-bottom:12px">
+        <div class="card">
+          <div class="lbl" style="margin-bottom:8px">Bottleneck Ranking — Avg Delay (hours)</div>
+          <div style="position:relative;height:150px"><canvas id="ch-bottleneck" role="img" aria-label="Horizontal bar chart bottleneck stations by avg delay hours">Grinding 4.2h, CNC Bending 2.8h, Machining 2.3h, Welding 1.5h, Warehouse 0.8h.</canvas></div>
+        </div>
+        <div class="card">
+          <div class="lbl" style="margin-bottom:8px">WH→Production Gap — Daily (min)</div>
+          <div style="position:relative;height:150px"><canvas id="ch-whgap" role="img" aria-label="Line chart WH to production gap in minutes">Mon 95, Tue 62, Wed 78, Thu 110, Fri 85, Sat 45.</canvas></div>
+        </div>
+      </div>
+
+      <!-- Recommendations -->
+      <div class="card" style="background:rgba(14,165,233,.04);border:1px solid rgba(14,165,233,.2)">
+        <div style="color:#0EA5E9;font-weight:700;font-size:11px;margin-bottom:10px">EXECUTIVE DECISION PANEL — Immediate Actions Required</div>
+        <div class="g2">
+          <div class="card-sm" style="border-left:3px solid #EF4444;border-radius:0 6px 6px 0"><div style="font-size:10px;color:var(--oz-text);margin-bottom:4px;font-weight:600">🔴 Assign material handling support</div><div style="font-size:10px;color:var(--oz-sub)">WH gap 95 min vs 30 min target — forklift resources insufficient during 08:00-10:00 peak</div><div style="margin-top:5px"><span class="tag" style="color:#EF4444;border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.08)">High</span><span class="tag" style="color:var(--oz-sub);border-color:var(--oz-border);background:var(--oz-surface)">Warehouse + Logistics</span></div></div>
+          <div class="card-sm" style="border-left:3px solid #EF4444;border-radius:0 6px 6px 0"><div style="font-size:10px;color:var(--oz-text);margin-bottom:4px;font-weight:600">🔴 Review CNC-B01 setup schedule</div><div style="font-size:10px;color:var(--oz-sub)">4 stoppages causing downstream cascade — reschedule setup to off-peak hours immediately</div><div style="margin-top:5px"><span class="tag" style="color:#EF4444;border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.08)">High</span><span class="tag" style="color:var(--oz-sub);border-color:var(--oz-border);background:var(--oz-surface)">CNC Supervisor</span></div></div>
+          <div class="card-sm" style="border-left:3px solid #F59E0B;border-radius:0 6px 6px 0"><div style="font-size:10px;color:var(--oz-text);margin-bottom:4px;font-weight:600">🟡 Prepare welding fixtures before WO release</div><div style="font-size:10px;color:var(--oz-sub)">Fixture absence caused 45 min hold — add fixture checklist before releasing similar orders</div><div style="margin-top:5px"><span class="tag" style="color:#F59E0B;border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.08)">Medium</span><span class="tag" style="color:var(--oz-sub);border-color:var(--oz-border);background:var(--oz-surface)">Welding + Tool Room</span></div></div>
+          <div class="card-sm" style="border-left:3px solid #F59E0B;border-radius:0 6px 6px 0"><div style="font-size:10px;color:var(--oz-text);margin-bottom:4px;font-weight:600">🟡 Prioritize WO-2026-0142 immediately</div><div style="font-size:10px;color:var(--oz-sub)">Bus Body Bracket is on critical path for City Bus GB-12 — delay impacts final assembly schedule</div><div style="margin-top:5px"><span class="tag" style="color:#F59E0B;border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.08)">Medium</span><span class="tag" style="color:var(--oz-sub);border-color:var(--oz-border);background:var(--oz-surface)">Production Manager</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== WORKFLOW MAP ===== -->
+    <div id="pg-workflow" style="display:none">
+      <div class="sh">Live Workflow Map</div>
+      <div class="sh-sub">Geyoushi Motors Machinery Factory — click any station for details</div>
+      <div style="overflow-x:auto;padding-bottom:10px;margin-bottom:14px">
+        <div style="display:flex;align-items:stretch;min-width:980px;gap:2px" id="wf-stations"></div>
+      </div>
+      <div id="wf-detail"></div>
+      <div class="g2">
+        <div class="card"><div class="lbl" style="margin-bottom:8px">WIP by Station — Active Batches</div><div style="position:relative;height:155px"><canvas id="ch-wip" role="img" aria-label="Bar chart WIP by station">Warehouse 3, Laser Cut 2, CNC Bend 1, Welding 3, Drilling 1, Machining 2, Grinding 4, QC 3.</canvas></div></div>
+        <div class="card"><div class="lbl" style="margin-bottom:8px">Station Efficiency % — Current Shift</div><div style="position:relative;height:155px"><canvas id="ch-steff-wf" role="img" aria-label="Bar chart station efficiency">Warehouse 92, Laser 88, CNC 71, Welding 79, Drilling 94, Machining 76, Grinding 65, QC 83.</canvas></div></div>
+      </div>
+    </div>
+
+    <!-- ===== WORK ORDERS ===== -->
+    <div id="pg-workorders" style="display:none">
+      <div class="sh">Work Orders</div>
+      <div class="sh-sub">Live tracking — batch location, pallet, shelf, station position, movement status</div>
+      <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+        <input id="wo-search" oninput="renderWOTable()" placeholder="Search WO, part, pallet..." style="width:220px">
+        <select id="wo-status" onchange="renderWOTable()" style="width:160px">
+          <option value="">All Statuses</option>
+          <option>In Progress</option><option>Delayed</option><option>On Hold</option><option>Waiting Quality</option><option>Rework Required</option><option>Completed</option><option>Approved</option>
+        </select>
+      </div>
+      <div class="card" style="padding:0"><div style="overflow-x:auto"><table>
+        <thead><tr><th>Work Order</th><th>Part</th><th>Project</th><th>Station</th><th>Pallet</th><th>Shelf/Rack</th><th>Prev Station</th><th>Next Station</th><th>Progress</th><th>Status</th><th>Priority</th><th>Delay</th></tr></thead>
+        <tbody id="wo-tbody"></tbody>
+      </table></div></div>
+    </div>
+
+    <!-- ===== WO DETAIL ===== -->
+    <div id="pg-wodetail" style="display:none">
+      <button onclick="showPage('workorders')" class="btn btn-mu" style="margin-bottom:12px">← Back to Work Orders</button>
+      <div id="wo-detail-inner"></div>
+    </div>
+
+    <!-- ===== ANALYTICS ===== -->
+    <div id="pg-analytics" style="display:none">
+      <div class="sh">Analytics & Performance</div>
+      <div class="sh-sub">Decision-focused analysis — bottlenecks, efficiency, quality risk, machine utilization</div>
+
+      <!-- Decision Summary -->
+      <div class="card" style="background:rgba(14,165,233,.04);border:1px solid rgba(14,165,233,.2);margin-bottom:14px">
+        <div style="color:#0EA5E9;font-weight:700;font-size:11px;margin-bottom:10px">DECISION SUMMARY — What Needs Attention Now</div>
+        <div class="g2">
+          <div><div class="lbl" style="margin-bottom:4px">Biggest Problem Today</div><div style="font-size:10px;color:var(--oz-sub)">Grinding station overload + WH material handling delay — avg gap 95 min vs 30 min target</div></div>
+          <div><div class="lbl" style="margin-bottom:4px">Main Cause</div><div style="font-size:10px;color:var(--oz-sub)">Material handling shortage + CNC-B01 setup interruptions cascading to Welding and Grinding</div></div>
+          <div><div class="lbl" style="margin-bottom:4px">Most Affected Order</div><div style="font-size:10px;color:#EF4444;font-weight:600">WO-2026-0142 — Bus Body Metal Bracket — City Bus GB-12</div></div>
+          <div><div class="lbl" style="margin-bottom:4px">Recommended First Action</div><div style="font-size:10px;color:var(--oz-sub)">Add forklift support + reschedule CNC-B01 setup to off-peak hours today</div></div>
+        </div>
+      </div>
+
+      <!-- Analysis Cards -->
+      <div class="g4" style="margin-bottom:14px">
+        <div class="card-sm" style="border-left:3px solid #EF4444;border-radius:0 6px 6px 0"><div class="lbl">Top Bottleneck</div><div style="font-size:13px;font-weight:700;color:#EF4444;margin-top:3px">Grinding</div><div style="font-size:9px;color:var(--oz-sub)">4 delayed · 35min avg wait</div></div>
+        <div class="card-sm" style="border-left:3px solid #F97316;border-radius:0 6px 6px 0"><div class="lbl">Most Delayed Station</div><div style="font-size:13px;font-weight:700;color:#F97316;margin-top:3px">CNC Bending</div><div style="font-size:9px;color:var(--oz-sub)">68min avg wait · 1 on hold</div></div>
+        <div class="card-sm" style="border-left:3px solid #F59E0B;border-radius:0 6px 6px 0"><div class="lbl">Top Delay Reason</div><div style="font-size:13px;font-weight:700;color:#F59E0B;margin-top:3px">Material Handling</div><div style="font-size:9px;color:var(--oz-sub)">28% of all delays today</div></div>
+        <div class="card-sm" style="border-left:3px solid #8B5CF6;border-radius:0 6px 6px 0"><div class="lbl">Top Shortage</div><div style="font-size:13px;font-weight:700;color:#8B5CF6;margin-top:3px">Fixture (Welding)</div><div style="font-size:9px;color:var(--oz-sub)">3 WOs affected · 45min avg</div></div>
+        <div class="card-sm" style="border-left:3px solid #EF4444;border-radius:0 6px 6px 0"><div class="lbl">WOs at Risk</div><div style="font-size:13px;font-weight:700;color:#EF4444;margin-top:3px">4 orders</div><div style="font-size:9px;color:var(--oz-sub)">0142, 0147, 0149, 0153</div></div>
+        <div class="card-sm" style="border-left:3px solid #F59E0B;border-radius:0 6px 6px 0"><div class="lbl">Workflow Regularity</div><div style="font-size:13px;font-weight:700;color:#F59E0B;margin-top:3px">Irregular</div><div style="font-size:9px;color:var(--oz-sub)">68% vs 85% target</div></div>
+        <div class="card-sm" style="border-left:3px solid #F59E0B;border-radius:0 6px 6px 0"><div class="lbl">Plan vs Actual</div><div style="font-size:13px;font-weight:700;color:#F59E0B;margin-top:3px">71%</div><div style="font-size:9px;color:var(--oz-sub)">Target: 90%</div></div>
+        <div class="card-sm" style="border-left:3px solid #F97316;border-radius:0 6px 6px 0"><div class="lbl">Quality Rework Risk</div><div style="font-size:13px;font-weight:700;color:#F97316;margin-top:3px">Medium</div><div style="font-size:9px;color:var(--oz-sub)">14% rework rate this week</div></div>
+      </div>
+
+      <!-- Charts 2x2 -->
+      <div class="g2" style="margin-bottom:12px">
+        <div class="card">
+          <div class="lbl" style="margin-bottom:8px">Station Efficiency %</div>
+          <div style="position:relative;height:160px"><canvas id="ch-steff" role="img" aria-label="Bar chart station efficiency percentages">Warehouse 92%, Laser Cut 88%, CNC Bend 71%, Welding 79%, Drilling 94%, Machining 76%, Grinding 65%, QC 83%.</canvas></div>
+        </div>
+        <div class="card">
+          <div class="lbl" style="margin-bottom:8px">Machine Utilization %</div>
+          <div style="position:relative;height:160px"><canvas id="ch-machutil" role="img" aria-label="Horizontal bar chart machine utilization">LC-01 87%, LC-02 72%, CNC-B01 45%, CNC-B02 91%, WLD-01 78%, WLD-02 30%, DRL-01 65%, MCH-01 83%, GRD-01 98%.</canvas></div>
+        </div>
+        <div class="card">
+          <div class="lbl" style="margin-bottom:8px">Avg Cycle Time Trend (hrs)</div>
+          <div style="position:relative;height:160px"><canvas id="ch-cycle" role="img" aria-label="Line chart avg cycle time trend in hours">W1 7.2, W2 8.1, W3 7.5, W4 9.2, W5 8.8, W6 7.9 hours.</canvas></div>
+        </div>
+        <div class="card">
+          <div class="lbl" style="margin-bottom:8px">Worker Productivity — Efficiency %</div>
+          <div style="position:relative;height:160px"><canvas id="ch-workers" role="img" aria-label="Bar chart worker efficiency">Workers W01-W10 efficiency 94, 88, 79, 72, 91, 85, 82, 96, 89, 87 percent.</canvas></div>
+        </div>
+      </div>
+
+      <!-- Bottleneck Summary -->
+      <div class="card">
+        <div class="lbl" style="margin-bottom:10px">Bottleneck & Shortage Full Breakdown</div>
+        <div class="g4">
+          <div class="card-sm" style="background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2)"><div style="font-size:13px;font-weight:700;color:var(--oz-muted);font-family:monospace">#1</div><div style="font-weight:700;font-size:12px;color:var(--oz-text);margin-top:3px">Grinding</div><div style="font-size:17px;font-weight:700;color:#EF4444;font-family:monospace">4.2h</div><div style="font-size:9px;color:var(--oz-sub)">avg delay · 4 batches</div></div>
+          <div class="card-sm" style="background:rgba(249,115,22,.06);border:1px solid rgba(249,115,22,.2)"><div style="font-size:13px;font-weight:700;color:var(--oz-muted);font-family:monospace">#2</div><div style="font-weight:700;font-size:12px;color:var(--oz-text);margin-top:3px">CNC Bending</div><div style="font-size:17px;font-weight:700;color:#F97316;font-family:monospace">2.8h</div><div style="font-size:9px;color:var(--oz-sub)">avg delay · 2 batches</div></div>
+          <div class="card-sm" style="background:rgba(249,115,22,.06);border:1px solid rgba(249,115,22,.2)"><div style="font-size:13px;font-weight:700;color:var(--oz-muted);font-family:monospace">#3</div><div style="font-weight:700;font-size:12px;color:var(--oz-text);margin-top:3px">Machining</div><div style="font-size:17px;font-weight:700;color:#F97316;font-family:monospace">2.3h</div><div style="font-size:9px;color:var(--oz-sub)">avg delay · 2 batches</div></div>
+          <div class="card-sm" style="background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.2)"><div style="font-size:13px;font-weight:700;color:var(--oz-muted);font-family:monospace">#4</div><div style="font-weight:700;font-size:12px;color:var(--oz-text);margin-top:3px">Welding</div><div style="font-size:17px;font-weight:700;color:#F59E0B;font-family:monospace">1.5h</div><div style="font-size:9px;color:var(--oz-sub)">avg delay · 1 batch</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== REPORTS ===== -->
+    <div id="pg-reports" style="display:none">
+      <div class="sh">Reports Center</div>
+      <div class="sh-sub">Decision-focused reports — current status, main issue, impact, recommended action, responsible owner</div>
+      <div id="reports-note" style="background:var(--oz-surface);border:1px solid var(--oz-border);border-radius:5px;padding:6px 12px;margin-bottom:14px;font-size:10px;color:var(--oz-sub)"></div>
+      <div class="g2" id="reports-cards"></div>
+    </div>
+
+    <!-- ===== QUALITY ===== -->
+    <div id="pg-quality" style="display:none">
+      <div class="sh">Quality Control</div>
+      <div class="sh-sub">Inspection queue — approve, reject with root cause, rework & rejection analysis</div>
+      <div class="g4" style="margin-bottom:14px">
+        <div class="kpi"><div class="kpi-bar" style="background:#F59E0B"></div><div style="padding-left:8px"><div class="lbl">Awaiting Inspection</div><div class="kpi-val" id="qc-count">3</div></div></div>
+        <div class="kpi"><div class="kpi-bar" style="background:#10B981"></div><div style="padding-left:8px"><div class="lbl">First-Pass Rate</div><div class="kpi-val">76<span style="font-size:11px">%</span></div></div></div>
+        <div class="kpi"><div class="kpi-bar" style="background:#F97316"></div><div style="padding-left:8px"><div class="lbl">Rework Rate</div><div class="kpi-val">14<span style="font-size:11px">%</span></div></div></div>
+        <div class="kpi"><div class="kpi-bar" style="background:#EF4444"></div><div style="padding-left:8px"><div class="lbl">Rejection Rate</div><div class="kpi-val">4<span style="font-size:11px">%</span></div></div></div>
+      </div>
+      <div class="g2" style="margin-bottom:14px">
+        <div id="qc-queue-panel"></div>
+        <div>
+          <div id="qc-form-panel"></div>
+          <div class="card" style="margin-top:12px">
+            <div class="lbl" style="margin-bottom:8px">Quality Trend — This Week</div>
+            <div style="position:relative;height:140px"><canvas id="ch-qual" role="img" aria-label="Stacked bar chart quality trend">Mon 14 passed 3 rework 1 rejected, Tue 12 4 2, Wed 16 2 1, Thu 11 5 2, Fri 15 3 0.</canvas></div>
+          </div>
+        </div>
+      </div>
+      <!-- Analysis -->
+      <div class="card">
+        <div class="lbl" style="margin-bottom:12px">Quality Rework & Rejection Analysis</div>
+        <div class="g2" style="margin-bottom:12px">
+          <div>
+            <div class="lbl" style="margin-bottom:8px">Top Defect Reasons — This Week</div>
+            <div style="position:relative;height:150px"><canvas id="ch-defects" role="img" aria-label="Horizontal bar chart top defect reasons">Dimensional deviation 12, Surface defect 8, Weld crack 6, Missing hole 4, Incorrect bend 3, Burr 2.</canvas></div>
+          </div>
+          <div>
+            <div class="lbl" style="margin-bottom:8px">Defects by Responsible Station</div>
+            <div style="position:relative;height:150px"><canvas id="ch-defect-station" role="img" aria-label="Bar chart defects by station">CNC Bending 12, Welding 9, Grinding 7, Laser 4, Drilling 3.</canvas></div>
+          </div>
+        </div>
+        <div class="g4" style="margin-bottom:12px">
+          <div class="card-sm" style="text-align:center"><div style="font-size:20px;font-weight:700;color:#F97316;font-family:monospace">7</div><div style="font-size:9px;color:var(--oz-sub);margin-top:2px">Total Rework Cases</div></div>
+          <div class="card-sm" style="text-align:center"><div style="font-size:20px;font-weight:700;color:#EF4444;font-family:monospace">42</div><div style="font-size:9px;color:var(--oz-sub);margin-top:2px">Rejected Qty This Week</div></div>
+          <div class="card-sm" style="text-align:center"><div style="font-size:12px;font-weight:700;color:#8B5CF6">CNC Bending</div><div style="font-size:9px;color:var(--oz-sub);margin-top:2px">Top Responsible Station</div></div>
+          <div class="card-sm" style="text-align:center"><div style="font-size:12px;font-weight:700;color:#F59E0B">Dim. Deviation</div><div style="font-size:9px;color:var(--oz-sub);margin-top:2px">Top Defect Type</div></div>
+        </div>
+        <div class="lbl" style="margin-bottom:8px">Corrective Action Recommendations</div>
+        <div class="g3">
+          <div class="card-sm" style="border-left:3px solid #EF4444;border-radius:0 6px 6px 0"><div style="font-size:10px;color:var(--oz-text);font-weight:600;margin-bottom:3px">Review CNC-B01 parameters</div><div style="font-size:10px;color:var(--oz-sub)">Dimensional deviation repeated 3x this week — inspect bending angle setup</div></div>
+          <div class="card-sm" style="border-left:3px solid #F59E0B;border-radius:0 6px 6px 0"><div style="font-size:10px;color:var(--oz-text);font-weight:600;margin-bottom:3px">Fixture inspection before welding</div><div style="font-size:10px;color:var(--oz-sub)">Missing fixture causing surface defects — add pre-operation jig checklist</div></div>
+          <div class="card-sm" style="border-left:3px solid #0EA5E9;border-radius:0 6px 6px 0"><div style="font-size:10px;color:var(--oz-text);font-weight:600;margin-bottom:3px">Dedicated QC for Grinding output</div><div style="font-size:10px;color:var(--oz-sub)">Overload causing missed inspections — assign dedicated inspector during peak</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== STATION ===== -->
+    <div id="pg-station" style="display:none">
+      <div class="sh">Station Dashboard</div>
+      <div class="sh-sub">Supervisor view — material flow, operations, worker assignment, batch handover</div>
+      <div id="st-selector" style="display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap"></div>
+      <div id="st-content"></div>
+    </div>
+
+    <!-- ===== WORKER ===== -->
+    <div id="pg-worker" style="display:none">
+      <div id="worker-content"></div>
+    </div>
+
+    <!-- ===== MATERIAL ===== -->
+    <div id="pg-material" style="display:none">
+      <div class="sh">Material Tracking</div>
+      <div class="sh-sub">Batch movement — pallet codes, shelf locations, WH-to-production gap</div>
+      <div class="g4" style="margin-bottom:14px">
+        <div class="kpi"><div class="kpi-bar" style="background:#0EA5E9"></div><div style="padding-left:8px"><div class="lbl">Active Batches</div><div class="kpi-val">12</div></div></div>
+        <div class="kpi"><div class="kpi-bar" style="background:#F59E0B"></div><div style="padding-left:8px"><div class="lbl">In Transit</div><div class="kpi-val">4</div></div></div>
+        <div class="kpi"><div class="kpi-bar" style="background:#EF4444"></div><div style="padding-left:8px"><div class="lbl">Avg WH Gap</div><div class="kpi-val">95<span style="font-size:11px">m</span></div><div style="font-size:9px;color:var(--oz-sub)">Target 30 min</div></div></div>
+        <div class="kpi"><div class="kpi-bar" style="background:#F97316"></div><div style="padding-left:8px"><div class="lbl">Handling Alerts</div><div class="kpi-val">3</div></div></div>
+      </div>
+      <div class="card" style="padding:0"><div style="overflow-x:auto"><table>
+        <thead><tr><th>Batch</th><th>Work Order</th><th>Part</th><th>Pallet</th><th>Shelf/Rack</th><th>Physical Location</th><th>Current Station</th><th>Prev Station</th><th>Next Station</th><th>WH Prep</th><th>1st Recv</th><th>Gap</th><th>Status</th></tr></thead>
+        <tbody id="mat-tbody"></tbody>
+      </table></div></div>
+    </div>
+
+    <!-- ===== AUDIT ===== -->
+    <div id="pg-audit" style="display:none">
+      <div class="sh">Audit Log — Digital Production Record</div>
+      <div class="sh-sub">Every action permanently recorded — replaces paper-based tracking</div>
+      <div class="card" style="background:rgba(14,165,233,.04);border:1px solid rgba(14,165,233,.2);margin-bottom:12px;padding:10px 14px">
+        <div style="font-size:10px;color:var(--oz-sub)">📋 <strong style="color:#0EA5E9">OZ-Flow Accountability Principle:</strong> Every production event — start, hold, finish, approve, reject, escalate — is permanently logged with timestamp, user, and result. This record cannot be edited or deleted.</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <input id="audit-search" oninput="renderAudit()" placeholder="Search user, action, WO..." style="width:240px">
+      </div>
+      <div class="card" style="padding:0"><div style="overflow-x:auto"><table>
+        <thead><tr><th>Timestamp</th><th>User</th><th>Role</th><th>Action</th><th>Work Order</th><th>Batch</th><th>Station</th><th>Pallet</th><th>Result</th><th>Notes</th></tr></thead>
+        <tbody id="audit-tbody"></tbody>
+      </table></div></div>
+    </div>
+
+    <!-- ===== PERMISSIONS ===== -->
+    <div id="pg-permissions" style="display:none">
+      <div class="sh">Permissions Matrix</div>
+      <div class="sh-sub">Complete RBAC — who can see what and perform what actions</div>
+      <div style="display:flex;gap:7px;margin-bottom:12px">
+        <button class="btn btn-a" id="pt-pages" onclick="renderPermTable('pages')">Page Access</button>
+        <button class="btn btn-mu" id="pt-actions" onclick="renderPermTable('actions')">Action Permissions</button>
+      </div>
+      <div class="card" style="padding:0"><div style="overflow-x:auto"><table id="perm-tbl"><thead></thead><tbody></tbody></table></div></div>
+    </div>
+
+    <!-- ===== SETTINGS ===== -->
+    <div id="pg-settings" style="display:none">
+      <div class="sh">Settings & Master Data</div>
+      <div class="sh-sub">System Admin only — users, roles, machines, workers, delay reasons</div>
+      <div style="display:flex;gap:7px;margin-bottom:14px;border-bottom:1px solid var(--oz-border);padding-bottom:0">
+        <button class="btn" style="border-bottom:2px solid #0EA5E9;border-radius:0;padding:7px 14px;background:transparent;border-left:none;border-right:none;border-top:none;color:#0EA5E9;font-weight:700" onclick="showStTab(0,this)">User Roles</button>
+        <button class="btn btn-mu" style="border-bottom:2px solid transparent;border-radius:0;padding:7px 14px;border-left:none;border-right:none;border-top:none" onclick="showStTab(1,this)">Machines</button>
+        <button class="btn btn-mu" style="border-bottom:2px solid transparent;border-radius:0;padding:7px 14px;border-left:none;border-right:none;border-top:none" onclick="showStTab(2,this)">Workers</button>
+        <button class="btn btn-mu" style="border-bottom:2px solid transparent;border-radius:0;padding:7px 14px;border-left:none;border-right:none;border-top:none" onclick="showStTab(3,this)">Delay Reasons</button>
+      </div>
+      <div id="st-tabs"></div>
+    </div>
+
+    <!-- ===== SAP ===== -->
+    <div id="pg-sap" style="display:none">
+      <div class="sh">SAP Integration</div>
+      <div class="sh-sub">OZ-Flow connects actual shop-floor execution with SAP planned data</div>
+      <div class="card" style="background:rgba(14,165,233,.04);border:1px solid rgba(14,165,233,.2);margin-bottom:14px;text-align:center;padding:20px">
+        <div style="font-size:30px;margin-bottom:5px">🔗</div>
+        <div style="color:#0EA5E9;font-weight:700;font-size:14px;margin-bottom:5px">SAP ↔ OZ-Flow Data Bridge</div>
+        <div style="color:var(--oz-muted);font-size:11px;max-width:480px;margin:0 auto">SAP provides planned work orders, routing, and BOM. OZ-Flow captures actual execution, batch locations, delays, and quality results — closing the planning-vs-reality gap.</div>
+      </div>
+      <div class="g2">
+        <div class="card"><div class="lbl" style="margin-bottom:10px">SAP → OZ-Flow (Planned Data)</div>
+          <div style="font-size:10px;color:var(--oz-sub);padding:5px 0;border-bottom:1px solid rgba(33,41,58,.5)"><span style="color:#10B981">↓</span> Work orders (PP module) — imported daily</div>
+          <div style="font-size:10px;color:var(--oz-sub);padding:5px 0;border-bottom:1px solid rgba(33,41,58,.5)"><span style="color:#10B981">↓</span> Routing plans & planned operation times</div>
+          <div style="font-size:10px;color:var(--oz-sub);padding:5px 0;border-bottom:1px solid rgba(33,41,58,.5)"><span style="color:#10B981">↓</span> Bill of materials (BOM)</div>
+          <div style="font-size:10px;color:var(--oz-sub);padding:5px 0;border-bottom:1px solid rgba(33,41,58,.5)"><span style="color:#10B981">↓</span> Planned start/finish dates</div>
+          <div style="font-size:10px;color:var(--oz-sub);padding:5px 0"><span style="color:#10B981">↓</span> Part master & machine/work center data</div>
+        </div>
+        <div class="card"><div class="lbl" style="margin-bottom:10px">OZ-Flow → SAP (Actual Data)</div>
+          <div style="font-size:10px;color:var(--oz-sub);padding:5px 0;border-bottom:1px solid rgba(33,41,58,.5)"><span style="color:#0EA5E9">↑</span> Actual operation start/end times per station</div>
+          <div style="font-size:10px;color:var(--oz-sub);padding:5px 0;border-bottom:1px solid rgba(33,41,58,.5)"><span style="color:#0EA5E9">↑</span> Delay reasons and durations</div>
+          <div style="font-size:10px;color:var(--oz-sub);padding:5px 0;border-bottom:1px solid rgba(33,41,58,.5)"><span style="color:#0EA5E9">↑</span> Quality inspection results (CO11N)</div>
+          <div style="font-size:10px;color:var(--oz-sub);padding:5px 0;border-bottom:1px solid rgba(33,41,58,.5)"><span style="color:#0EA5E9">↑</span> Worker/machine assignments per operation</div>
+          <div style="font-size:10px;color:var(--oz-sub);padding:5px 0"><span style="color:#0EA5E9">↑</span> Batch completion & rework notifications</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end pages -->
+</div><!-- end main -->
+</div><!-- end root -->
+
+<!-- QC Modal faux-viewport -->
+<div id="qcmodal" style="display:none;position:absolute;inset:0;background:rgba(0,0,0,.75);z-index:500;min-height:400px;display:none;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto">
+  <div style="background:var(--oz-surface);border:1px solid var(--oz-border);border-radius:10px;max-width:680px;width:100%;padding:22px;margin-top:10px">
+    <div id="qcmodal-inner"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const ROLES={
+  system_admin:{label:"System Admin",icon:"S",color:"#8B5CF6",badge:"System Admin",station:null,
+    pages:["dashboard","workflow","workorders","wodetail","material","quality","analytics","reports","audit","sap","settings","permissions"],
+    actions:["start_op","hold_op","finish_op","approve_quality","reject_quality","rework_quality","change_priority","escalate","manage_users","manage_sap","view_exec_kpi","view_worker_perf","assign_worker"]},
+  top_management:{label:"Top Management",icon:"T",color:"#F59E0B",badge:"Top Management View",station:null,
+    pages:["dashboard","workflow","analytics","reports"],
+    actions:["view_exec_kpi"]},
+  production_manager:{label:"Production Manager",icon:"PM",color:"#0EA5E9",badge:"Production Manager View",station:null,
+    pages:["dashboard","workflow","workorders","wodetail","material","analytics","reports","audit"],
+    actions:["change_priority","escalate","view_exec_kpi","view_worker_perf"]},
+  production_engineer:{label:"Production Engineer",icon:"PE",color:"#10B981",badge:"Production Engineer View",station:null,
+    pages:["workflow","workorders","wodetail","material","analytics","reports"],
+    actions:["escalate","view_worker_perf","add_tech_note"]},
+  station_supervisor:{label:"Station Supervisor — Welding",icon:"SS",color:"#F97316",badge:"Supervisor — Welding",station:"Welding",
+    pages:["station","material"],
+    actions:["start_op","hold_op","finish_op","assign_location","notify_next","assign_worker","confirm_material"]},
+  quality_supervisor:{label:"Quality Supervisor",icon:"QS",color:"#10B981",badge:"Quality Supervisor View",station:null,
+    pages:["quality","reports"],
+    actions:["approve_quality","reject_quality","rework_quality"]},
+  worker:{label:"Worker / Operator",icon:"W",color:"#6E7681",badge:"Worker View",station:"Welding",
+    pages:["worker"],
+    actions:["start_op","hold_op","finish_op"]},
+};
+const can=(r,a)=>ROLES[r]?.actions?.includes(a)??false;
+const canSee=(r,p)=>ROLES[r]?.pages?.includes(p)??false;
+const PAGE_META={
+  dashboard:"Executive Dashboard",workflow:"Live Workflow Map",workorders:"Work Orders",
+  wodetail:"WO Detail",material:"Material Tracking",quality:"Quality Control",
+  analytics:"Analytics",reports:"Reports",audit:"Audit Log",sap:"SAP Integration",
+  settings:"Settings",permissions:"Permissions Matrix",station:"Station Dashboard",worker:"My Tasks"
+};
+const ACTION_LABELS={
+  start_op:"Start Operation",hold_op:"Hold Operation",finish_op:"Finish Operation",
+  approve_quality:"Approve Quality",reject_quality:"Reject Quality",rework_quality:"Request Rework",
+  change_priority:"Change WO Priority",escalate:"Escalate Delay",manage_users:"Manage Users",
+  manage_sap:"Manage SAP",view_exec_kpi:"View Exec KPIs",view_worker_perf:"View Worker Perf",
+  add_tech_note:"Add Technical Note",assign_location:"Assign Pallet/Location",
+  notify_next:"Notify Next Station",assign_worker:"Assign Worker",confirm_material:"Confirm Material Received"
+};
+
+const SC={"In Progress":"#0EA5E9","Delayed":"#EF4444","On Hold":"#F97316","Waiting Quality":"#F59E0B",
+  "Rework Required":"#8B5CF6","Completed":"#10B981","Approved":"#10B981","On Time":"#10B981",
+  "Waiting Material":"#F59E0B","Active":"#0EA5E9","Overloaded":"#F97316","Maintenance":"#F59E0B",
+  "Idle":"#6E7681","Alert Sent":"#EF4444","Urgent":"#EF4444","Escalated":"#EF4444","Ready":"#10B981"
+};
+function bdg(s){const c=SC[s]||"#6E7681";return`<span class="badge" style="background:${c}18;color:${c};border:1px solid ${c}40">${s}</span>`;}
+
+const WOS=[
+  {id:"WO-2026-0142",batch:"B-0142-A",part:"Bus Body Metal Bracket",project:"City Bus GB-12",qty:320,station:"Grinding",pallet:"PLT-GRD-003",shelf:"GRD-SHELF-03",location:"Grinding Area — Rack 3",prevSt:"Drilling",nextSt:"Quality Control",moveStatus:"Waiting grinding completion",status:"Delayed",progress:72,pri:"High",delay:3.5,sap:"SAP-WO-88421",supervisor:"Mostafa Adel",
+    tl:[{step:"Warehouse Prep",ps:"08:00",pe:"08:30",as:"08:00",ae:"08:15",status:"On Time",machine:"-",worker:"Seif Kamal",delay:0},
+        {step:"WH→1st Station",ps:"08:30",pe:"09:00",as:"08:15",ae:"10:05",status:"Delayed",machine:"-",worker:"Haytham Ashraf",delay:95,reason:"Material handling delay"},
+        {step:"Laser Cutting",ps:"09:00",pe:"10:00",as:"10:20",ae:"11:05",status:"On Time",machine:"LC-01",worker:"Youssef Ibrahim",delay:0},
+        {step:"CNC Bending",ps:"10:00",pe:"11:30",as:"11:30",ae:"14:00",status:"Delayed",machine:"CNC-B01",worker:"Hassan Tarek",delay:90,reason:"Machine setup delay — urgent order interruption"},
+        {step:"Welding",ps:"11:30",pe:"13:00",as:"14:20",ae:"16:05",status:"Delayed",machine:"WLD-01",worker:"Khaled Saeed",delay:45,reason:"Missing fixture WJ-04"},
+        {step:"Drilling",ps:"13:00",pe:"14:00",as:"16:30",ae:"17:25",status:"On Time",machine:"DRL-01",worker:"Amr Zaki",delay:0},
+        {step:"Grinding",ps:"14:00",pe:"15:00",as:"17:45",ae:"19:05",status:"Delayed",machine:"GRD-01",worker:"Bishoy Ramzy",delay:20,reason:"Station overload"},
+        {step:"Quality Control",ps:"15:00",pe:"15:30",as:null,ae:null,status:"Waiting Quality",machine:"QC-01",worker:"Ramy Essam",delay:0,reason:"Dimensional deviation — rework requested"}]},
+  {id:"WO-2026-0143",batch:"B-0143-A",part:"Seat Frame Support",project:"City Bus GB-12",qty:180,station:"Welding",pallet:"PLT-WLD-011",shelf:"WLD-SHELF-01",location:"Welding Area — Bay 1",prevSt:"CNC Bending",nextSt:"Drilling",moveStatus:"Operation in progress",status:"In Progress",progress:55,pri:"Medium",delay:0,sap:"SAP-WO-88422",supervisor:"Omar Fathy",tl:[]},
+  {id:"WO-2026-0144",batch:"B-0144-A",part:"Door Mounting Plate",project:"School Bus SB-08",qty:240,station:"Quality Control",pallet:"PLT-QC-005",shelf:"QC-AREA-01",location:"Quality Control Area — Station 1",prevSt:"Grinding",nextSt:"Production WH",moveStatus:"Awaiting QC inspection",status:"Waiting Quality",progress:90,pri:"High",delay:1.2,sap:"SAP-WO-88423",supervisor:"Hany Samir",tl:[]},
+  {id:"WO-2026-0145",batch:"B-0145-A",part:"Chassis Reinforcement Plate",project:"Intercity Bus IB-15",qty:80,station:"CNC Bending",pallet:"PLT-CNC-008",shelf:"CNC-SHELF-02",location:"CNC Bending Area — Machine B01",prevSt:"Laser Cutting",nextSt:"Welding",moveStatus:"On hold — missing fixture",status:"On Hold",progress:30,pri:"Medium",delay:2.0,sap:"SAP-WO-88424",supervisor:"Karim Mostafa",tl:[]},
+  {id:"WO-2026-0146",batch:"B-0146-A",part:"Side Panel Connector",project:"City Bus GB-12",qty:400,station:"Laser Cutting",pallet:"PLT-LC-002",shelf:"LC-SHELF-01",location:"Laser Cutting Area — Machine LC-01",prevSt:"Warehouse",nextSt:"CNC Bending",moveStatus:"Operation in progress",status:"In Progress",progress:40,pri:"Low",delay:0,sap:"SAP-WO-88425",supervisor:"Mahmoud Ali",tl:[]},
+  {id:"WO-2026-0147",batch:"B-0147-A",part:"Engine Bay Support Frame",project:"Intercity Bus IB-15",qty:60,station:"Machining",pallet:"PLT-MCH-014",shelf:"MCH-SHELF-02",location:"Machining Center — Bay 2",prevSt:"Welding",nextSt:"Grinding",moveStatus:"Delayed — queue overload",status:"Delayed",progress:65,pri:"High",delay:4.5,sap:"SAP-WO-88426",supervisor:"Mostafa Adel",tl:[]},
+  {id:"WO-2026-0148",batch:"B-0148-A",part:"Handrail Base Plate",project:"School Bus SB-08",qty:500,station:"Production WH",pallet:"PLT-PW-022",shelf:"PW-RACK-12",location:"Production Warehouse — Rack 12",prevSt:"Quality Control",nextSt:"—",moveStatus:"Transferred to production WH",status:"Completed",progress:100,pri:"Low",delay:0,sap:"SAP-WO-88427",supervisor:"Ahmed Hassan",tl:[]},
+  {id:"WO-2026-0149",batch:"B-0149-A",part:"Battery Box Mount",project:"Electric Bus EB-03",qty:120,station:"Quality Control",pallet:"PLT-QC-006",shelf:"QC-AREA-02",location:"Quality Control Area — Rework Zone",prevSt:"Welding",nextSt:"Production WH",moveStatus:"Rework in progress",status:"Rework Required",progress:78,pri:"High",delay:2.8,sap:"SAP-WO-88428",supervisor:"Hany Samir",tl:[]},
+  {id:"WO-2026-0150",batch:"B-0150-A",part:"Front Frame Bracket",project:"City Bus GB-12",qty:200,station:"Drilling",pallet:"PLT-DRL-007",shelf:"DRL-SHELF-01",location:"Drilling Station — Bay 1",prevSt:"Welding",nextSt:"Machining",moveStatus:"Operation in progress",status:"In Progress",progress:45,pri:"Medium",delay:0,sap:"SAP-WO-88429",supervisor:"Mostafa Adel",tl:[]},
+  {id:"WO-2026-0151",batch:"B-0151-A",part:"Roof Support Plate",project:"Intercity Bus IB-15",qty:160,station:"Warehouse",pallet:"PLT-WH-031",shelf:"WH-SHELF-07",location:"Warehouse — Shelf 7",prevSt:"—",nextSt:"Laser Cutting",moveStatus:"Material prepared — awaiting 1st station",status:"Waiting Material",progress:5,pri:"Medium",delay:0,sap:"SAP-WO-88430",supervisor:"Ahmed Hassan",tl:[]},
+  {id:"WO-2026-0152",batch:"B-0152-A",part:"Step Assembly Part",project:"School Bus SB-08",qty:280,station:"Production WH",pallet:"PLT-PW-018",shelf:"PW-RACK-08",location:"Production Warehouse — Rack 8",prevSt:"Quality Control",nextSt:"—",moveStatus:"Approved — ready for bus assembly",status:"Approved",progress:100,pri:"Low",delay:0,sap:"SAP-WO-88431",supervisor:"Hany Samir",tl:[]},
+  {id:"WO-2026-0153",batch:"B-0153-A",part:"Rear Door Bracket",project:"City Bus GB-12",qty:140,station:"Grinding",pallet:"PLT-GRD-001",shelf:"GRD-SHELF-01",location:"Grinding Area — Rack 1",prevSt:"Drilling",nextSt:"Quality Control",moveStatus:"Delayed — station overload",status:"Delayed",progress:80,pri:"High",delay:3.1,sap:"SAP-WO-88432",supervisor:"Mostafa Adel",tl:[]},
+];
+
+const STATIONS=[
+  {name:"Warehouse",active:3,delayed:1,avgWait:25,status:"Active",queue:4,supervisor:"Ahmed Hassan"},
+  {name:"Laser Cutting",active:2,delayed:0,avgWait:12,status:"Active",queue:3,supervisor:"Mahmoud Ali"},
+  {name:"CNC Bending",active:1,delayed:1,avgWait:68,status:"Delayed",queue:2,supervisor:"Karim Mostafa"},
+  {name:"Welding",active:2,delayed:1,avgWait:45,status:"Active",queue:3,supervisor:"Omar Fathy"},
+  {name:"Drilling",active:1,delayed:0,avgWait:8,status:"Active",queue:2,supervisor:"Ahmed Hassan"},
+  {name:"Machining",active:1,delayed:1,avgWait:55,status:"Delayed",queue:2,supervisor:"Mostafa Adel"},
+  {name:"Grinding",active:2,delayed:2,avgWait:35,status:"Overloaded",queue:4,supervisor:"Mostafa Adel"},
+  {name:"Quality Control",active:3,delayed:1,avgWait:20,status:"Active",queue:3,supervisor:"Hany Samir"},
+  {name:"Production WH",active:1,delayed:0,avgWait:5,status:"Active",queue:1,supervisor:"Ahmed Hassan"},
+];
+
+const MACHINES=[
+  {id:"LC-01",station:"Laser Cutting",status:"Active",util:87},
+  {id:"LC-02",station:"Laser Cutting",status:"Active",util:72},
+  {id:"CNC-B01",station:"CNC Bending",status:"Maintenance",util:45},
+  {id:"CNC-B02",station:"CNC Bending",status:"Active",util:91},
+  {id:"WLD-01",station:"Welding",status:"Active",util:78},
+  {id:"WLD-02",station:"Welding",status:"Idle",util:30},
+  {id:"DRL-01",station:"Drilling",status:"Active",util:65},
+  {id:"MCH-01",station:"Machining",status:"Active",util:83},
+  {id:"GRD-01",station:"Grinding",status:"Overloaded",util:98},
+];
+
+const WORKERS=[
+  {id:"W01",name:"Youssef Ibrahim",station:"Laser Cutting",shift:"Morning",tasks:8,eff:94,taskList:[{wo:"WO-2026-0146",batch:"B-0146-A",part:"Side Panel Connector",qty:80,op:"Laser Cutting",status:"In Progress",pallet:"PLT-LC-002",shelf:"LC-SHELF-01",tool:"Laser Program LP-SC-400",time:"60 min",safety:"Wear eye protection and heat-resistant gloves"}]},
+  {id:"W02",name:"Mohamed Salah",station:"Laser Cutting",shift:"Morning",tasks:7,eff:88,taskList:[]},
+  {id:"W03",name:"Hassan Tarek",station:"CNC Bending",shift:"Morning",tasks:6,eff:79,taskList:[]},
+  {id:"W04",name:"Ahmed Nasser",station:"CNC Bending",shift:"Morning",tasks:5,eff:72,taskList:[]},
+  {id:"W05",name:"Khaled Saeed",station:"Welding",shift:"Morning",tasks:9,eff:91,taskList:[{wo:"WO-2026-0142",batch:"B-0142-A",part:"Bus Body Metal Bracket",qty:80,op:"MIG Welding — Frame Assembly",status:"In Progress",pallet:"PLT-WLD-011",shelf:"WLD-SHELF-01",tool:"Welding Jig #WJ-04",time:"45 min",safety:"Wear welding mask and heat-resistant gloves at all times"},{wo:"WO-2026-0143",batch:"B-0143-A",part:"Seat Frame Support",qty:60,op:"MIG Welding",status:"Pending",pallet:"PLT-WLD-012",shelf:"WLD-SHELF-02",tool:"Welding Jig #WJ-06",time:"40 min",safety:"Wear welding mask"}]},
+  {id:"W06",name:"Tamer Gamal",station:"Welding",shift:"Morning",tasks:7,eff:85,taskList:[]},
+  {id:"W07",name:"Samer Hossam",station:"Welding",shift:"Afternoon",tasks:6,eff:82,taskList:[]},
+  {id:"W08",name:"Amr Zaki",station:"Drilling",shift:"Morning",tasks:10,eff:96,taskList:[]},
+  {id:"W09",name:"Fady Magdy",station:"Drilling",shift:"Morning",tasks:8,eff:89,taskList:[]},
+  {id:"W10",name:"Sherif Adly",station:"Machining",shift:"Morning",tasks:7,eff:87,taskList:[]},
+];
+
+const AUDIT=[
+  {ts:"06 Jun 09:12",user:"Omar Fathy",role:"Station Supervisor",action:"Hold Operation",wo:"WO-2026-0142",batch:"B-0142-A",station:"Welding",pallet:"PLT-WLD-011",result:"On Hold",notes:"Missing fixture WJ-04 — welding jig not available at station"},
+  {ts:"06 Jun 09:45",user:"Hany Samir",role:"Quality Supervisor",action:"Request Rework",wo:"WO-2026-0142",batch:"B-0142-A",station:"Quality Control",pallet:"PLT-QC-005",result:"Rework Required",notes:"Dimensional deviation on 14 pieces — defect type: incorrect bend angle"},
+  {ts:"06 Jun 10:02",user:"Karim Samir",role:"Production Manager",action:"Change Priority",wo:"WO-2026-0147",batch:"B-0147-A",station:"—",pallet:"PLT-MCH-014",result:"Urgent",notes:"Priority changed Normal→Urgent — IB-15 schedule at risk"},
+  {ts:"06 Jun 08:20",user:"Khaled Saeed",role:"Worker / Operator",action:"Start Operation",wo:"WO-2026-0142",batch:"B-0142-A",station:"Welding",pallet:"PLT-WLD-011",result:"In Progress",notes:"Welding operation started — MIG welding frame assembly"},
+  {ts:"06 Jun 10:30",user:"Ahmed Hassan",role:"Station Supervisor",action:"Material Prepared",wo:"WO-2026-0151",batch:"B-0151-A",station:"Warehouse",pallet:"PLT-WH-031",result:"Ready",notes:"Raw material on WH-SHELF-07, pallet PLT-WH-031 tagged and confirmed"},
+  {ts:"06 Jun 11:00",user:"System",role:"System",action:"Delay Alert",wo:"WO-2026-0142",batch:"B-0142-A",station:"Grinding",pallet:"PLT-GRD-003",result:"Alert Sent",notes:"Delay exceeded 3h threshold — management alert escalated"},
+  {ts:"06 Jun 12:10",user:"Ramy Essam",role:"Quality Supervisor",action:"Approve Batch",wo:"WO-2026-0148",batch:"B-0148-A",station:"Quality Control",pallet:"PLT-QC-004",result:"Approved",notes:"Batch passed all dimensional and visual checks — released to Production WH"},
+  {ts:"06 Jun 08:45",user:"Mostafa Adel",role:"Station Supervisor",action:"Finish Operation",wo:"WO-2026-0150",batch:"B-0150-A",station:"Drilling",pallet:"PLT-DRL-007",result:"Completed",notes:"Drilling completed — batch assigned to DRL-SHELF-01"},
+  {ts:"06 Jun 13:00",user:"Karim Samir",role:"Production Manager",action:"Escalate Delay",wo:"WO-2026-0147",batch:"B-0147-A",station:"Machining",pallet:"PLT-MCH-014",result:"Escalated",notes:"Affects GB-12 final assembly — flagged for Top Management"},
+  {ts:"06 Jun 07:55",user:"Omar Fathy",role:"Station Supervisor",action:"Assign Worker",wo:"WO-2026-0143",batch:"B-0143-A",station:"Welding",pallet:"PLT-WLD-011",result:"Assigned",notes:"WO-0143 assigned to Khaled Saeed — 60 pcs — MIG Welding — 40 min expected"},
+];
+
+const DELAY_REASONS=["Missing fixture","Machine setup delay","Waiting for forklift","Material issue","Worker unavailable","Quality issue","Tool unavailable","Power issue","Station overload","Other"];
+const DEFECTS=["Dimensional deviation","Surface defect","Weld crack","Missing hole","Wrong material","Incorrect bend angle","Burr or sharp edge","Assembly mismatch","Paint/finishing defect","Other"];
+const ROOT_CAUSES=["Machine setup issue","Operator error","Material issue","Missing fixture","Wrong tool","Process parameter error","Handling damage","Drawing/specification misunderstanding","Previous station error","Unknown / requires investigation"];
+
+// ── STATE ──────────────────────────────────────────────────────────────────────
+let currentRole=null, currentPage=null, selectedWO=null, activeSt="Welding", selectedStWO=null;
+let permTab="pages";
+
+// ── CHART REGISTRY ─────────────────────────────────────────────────────────────
+const charts={};
+function mkChart(id,cfg){if(charts[id])charts[id].destroy();const el=document.getElementById(id);if(!el)return;charts[id]=new Chart(el,cfg);}
+
+// ── BADGE / UTIL ───────────────────────────────────────────────────────────────
+function prog(pct,color){return`<div style="display:flex;align-items:center;gap:5px"><div style="background:rgba(33,41,58,.8);border-radius:99px;height:4px;width:55px;overflow:hidden"><div style="height:100%;width:${pct}%;background:${color||'#0EA5E9'}"></div></div><span style="font-size:10px;color:#6E7681;font-family:monospace">${pct}%</span></div>`;}
+
+// ── LOGIN ──────────────────────────────────────────────────────────────────────
+function initLogin(){
+  const grid=document.getElementById('role-grid');
+  grid.innerHTML=Object.entries(ROLES).map(([k,r])=>`
+    <div onclick="selectRole('${k}')" id="rc-${k}" style="background:var(--oz-card);border:2px solid var(--oz-border);border-radius:9px;padding:14px;cursor:pointer;transition:all .2s">
+      <div style="width:32px;height:32px;background:${r.color}20;border:1px solid ${r.color}50;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:${r.color};margin-bottom:7px">${r.icon}</div>
+      <div style="font-weight:700;font-size:11px;color:var(--oz-text);margin-bottom:2px">${r.label}</div>
+      <div style="font-size:9px;color:var(--oz-muted)">${r.pages.length} pages · ${r.actions.length} actions</div>
+    </div>`).join('');
+}
+let selRole=null;
+function selectRole(k){
+  selRole=k;
+  document.querySelectorAll('[id^="rc-"]').forEach(el=>el.style.borderColor='var(--oz-border)');
+  const el=document.getElementById('rc-'+k);
+  el.style.borderColor=ROLES[k].color;
+  el.style.background=ROLES[k].color+'18';
+  setTimeout(()=>login(k),400);
+}
+function login(k){
+  currentRole=k;
+  const r=ROLES[k];
+  document.getElementById('role-badge').innerHTML=`<div style="font-size:9px;color:${r.color};font-weight:700">${r.icon} ${r.badge}</div>${r.station?`<div style="font-size:8px;color:var(--oz-sub)">Station: ${r.station}</div>`:''}`;
+  document.getElementById('role-badge').style.background=r.color+'12';
+  document.getElementById('role-badge').style.border=`1px solid ${r.color}30`;
+  document.getElementById('role-topbadge').innerHTML=`${r.icon} ${r.badge}`;
+  document.getElementById('role-topbadge').style.background=r.color+'18';
+  document.getElementById('role-topbadge').style.border=`1px solid ${r.color}30`;
+  document.getElementById('role-topbadge').style.color=r.color;
+  buildNav();
+  const first=r.pages[0];
+  showPage(first);
+}
+function logout(){currentRole=null;document.getElementById('pages').querySelectorAll('[id^="pg-"]').forEach(p=>p.style.display='none');document.getElementById('pg-login').style.display='flex';document.getElementById('sidebar-nav').innerHTML='';}
+
+// ── NAV ────────────────────────────────────────────────────────────────────────
+function buildNav(){
+  const r=ROLES[currentRole];
+  const nav=document.getElementById('sidebar-nav');
+  const icons={dashboard:"⊞",workflow:"⬡",workorders:"☰",wodetail:"⊟",material:"⬜",quality:"◈",analytics:"◎",reports:"⊞",audit:"☰",sap:"⊕",settings:"⚙",permissions:"⊗",station:"⬡",worker:"▷"};
+  nav.innerHTML=r.pages.map(p=>`<a onclick="showPage('${p}')" id="nav-${p}" style="color:var(--oz-muted)"><span style="font-size:11px;width:14px;text-align:center;flex-shrink:0">${icons[p]||'·'}</span>${PAGE_META[p]||p}</a>`).join('');
+  if(r.pages.length<r.pages.length){nav.innerHTML+=`<div style="padding:5px 10px;font-size:9px;color:var(--oz-sub);border-top:1px solid var(--oz-border);margin-top:5px">🔒 ${Object.keys(PAGE_META).length-r.pages.length} pages restricted</div>`;}
+}
+function showPage(p){
+  if(!canSee(currentRole,p))return;
+  currentPage=p;
+  document.querySelectorAll('[id^="pg-"]').forEach(el=>el.style.display='none');
+  document.querySelectorAll('[id^="nav-"]').forEach(el=>{el.style.color='var(--oz-muted)';el.style.background='transparent';el.style.fontWeight='400';});
+  const pg=document.getElementById('pg-'+p);
+  if(pg){pg.style.display='block';}
+  const navEl=document.getElementById('nav-'+p);
+  if(navEl){navEl.style.color=ROLES[currentRole].color;navEl.style.background=ROLES[currentRole].color+'15';navEl.style.fontWeight='600';}
+  document.getElementById('page-label').textContent=PAGE_META[p]||p;
+  renderPage(p);
+}
+
+// ── CHARTS ─────────────────────────────────────────────────────────────────────
+const CHG={color:'#6E7681',grid:'#21293A'};
+const defaultOpts={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:CHG.color,font:{size:9}},grid:{color:CHG.grid}},y:{ticks:{color:CHG.color,font:{size:9}},grid:{color:CHG.grid}}}};
+
+function buildDashboardCharts(){
+  // PvA
+  mkChart('ch-pva',{type:'bar',data:{labels:['Mon','Tue','Wed','Thu','Fri','Sat'],datasets:[{label:'Planned',data:[18,20,22,19,21,16],backgroundColor:'rgba(14,165,233,.35)',borderColor:'#0EA5E9',borderWidth:1,borderRadius:3},{label:'Actual',data:[14,17,19,15,18,14],backgroundColor:'rgba(16,185,129,.55)',borderColor:'#10B981',borderWidth:1,borderRadius:3}]},options:{...defaultOpts,plugins:{legend:{display:true,labels:{color:CHG.color,font:{size:9},boxWidth:10}}}}});
+  // Delay pie
+  const dlData={labels:['Material Handling','Machine Setup','Missing Fixture','Station Overload','Rework/Quality','Other'],datasets:[{data:[28,22,18,15,12,5],backgroundColor:['#EF4444','#F97316','#F59E0B','#8B5CF6','#0EA5E9','#4B5563'],borderWidth:0}]};
+  mkChart('ch-delay',{type:'doughnut',data:dlData,options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},cutout:'55%'}});
+  const leg=document.getElementById('delay-legend');
+  if(leg)leg.innerHTML=dlData.labels.map((l,i)=>`<div style="display:flex;align-items:center;gap:4px;margin-bottom:4px"><span style="width:8px;height:8px;border-radius:2px;background:${dlData.datasets[0].backgroundColor[i]};display:inline-block"></span><span style="font-size:9px;color:var(--oz-muted)">${l} <strong style="color:var(--oz-text)">${dlData.datasets[0].data[i]}%</strong></span></div>`).join('');
+  // Bottleneck horiz
+  mkChart('ch-bottleneck',{type:'bar',data:{labels:['Grinding','CNC Bending','Machining','Welding','Warehouse'],datasets:[{data:[4.2,2.8,2.3,1.5,0.8],backgroundColor:['#EF4444','#F97316','#F97316','#F59E0B','#6E7681'],borderRadius:3}]},options:{...defaultOpts,indexAxis:'y',scales:{x:{...defaultOpts.scales.x,max:5},y:{...defaultOpts.scales.y}}}});
+  // WH Gap
+  mkChart('ch-whgap',{type:'line',data:{labels:['Mon','Tue','Wed','Thu','Fri','Sat'],datasets:[{data:[95,62,78,110,85,45],borderColor:'#F97316',backgroundColor:'rgba(249,115,22,.12)',fill:true,tension:.35,borderWidth:2,pointRadius:3,pointBackgroundColor:'#F97316'}]},options:{...defaultOpts,plugins:{legend:{display:false}},scales:{...defaultOpts.scales,y:{...defaultOpts.scales.y,min:0,max:130}}}});
+}
+
+function buildWorkflowCharts(){
+  mkChart('ch-wip',{type:'bar',data:{labels:['WH','Laser','CNC','Welding','Drill','Mach','Grind','QC'],datasets:[{data:[3,2,1,3,1,2,4,3],backgroundColor:['#0EA5E9','#0EA5E9','#F97316','#0EA5E9','#10B981','#F97316','#EF4444','#0EA5E9'],borderRadius:3}]},options:{...defaultOpts}});
+  mkChart('ch-steff-wf',{type:'bar',data:{labels:['WH','Laser','CNC','Welding','Drill','Mach','Grind','QC'],datasets:[{data:[92,88,71,79,94,76,65,83],backgroundColor:d=>d.raw>=85?'rgba(16,185,129,.6)':d.raw>=70?'rgba(245,158,11,.6)':'rgba(239,68,68,.6)',borderRadius:3}]},options:{...defaultOpts,scales:{...defaultOpts.scales,y:{...defaultOpts.scales.y,min:0,max:100}}}});
+}
+
+function buildAnalyticsCharts(){
+  mkChart('ch-steff',{type:'bar',data:{labels:['WH','Laser','CNC','Welding','Drill','Mach','Grind','QC'],datasets:[{data:[92,88,71,79,94,76,65,83],backgroundColor:data=>data.raw>=85?'rgba(16,185,129,.6)':data.raw>=70?'rgba(245,158,11,.6)':'rgba(239,68,68,.6)',borderRadius:3}]},options:{...defaultOpts,scales:{...defaultOpts.scales,y:{...defaultOpts.scales.y,min:0,max:100}}}});
+  mkChart('ch-machutil',{type:'bar',data:{labels:['LC-01','LC-02','CNC-B01','CNC-B02','WLD-01','WLD-02','DRL-01','MCH-01','GRD-01'],datasets:[{data:[87,72,45,91,78,30,65,83,98],backgroundColor:MACHINES.map(m=>m.util>=90?'rgba(239,68,68,.65)':m.util>=70?'rgba(16,185,129,.65)':'rgba(245,158,11,.65)'),borderRadius:3}]},options:{...defaultOpts,indexAxis:'y',scales:{x:{...defaultOpts.scales.x,max:100},y:{...defaultOpts.scales.y}}}});
+  mkChart('ch-cycle',{type:'line',data:{labels:['W1','W2','W3','W4','W5','W6'],datasets:[{data:[7.2,8.1,7.5,9.2,8.8,7.9],borderColor:'#0EA5E9',backgroundColor:'rgba(14,165,233,.1)',fill:true,tension:.4,borderWidth:2,pointRadius:3,pointBackgroundColor:'#0EA5E9'},{data:[7,7,7,7,7,7],borderColor:'rgba(16,185,129,.5)',borderDash:[4,4],borderWidth:1,pointRadius:0,label:'Target'}]},options:{...defaultOpts,plugins:{legend:{display:false}},scales:{...defaultOpts.scales,y:{...defaultOpts.scales.y,min:6,max:10}}}});
+  const wLabel=currentRole==='top_management'?'(Names Protected)':currentRole==='production_engineer'?'(Technical View)':'';
+  const el=document.getElementById('worker-chart-label');
+  if(el)el.textContent=wLabel;
+  const names=currentRole==='top_management'?WORKERS.map(w=>w.id):WORKERS.map(w=>w.name.split(' ')[0]);
+  mkChart('ch-workers',{type:'bar',data:{labels:names.slice(0,10),datasets:[{data:WORKERS.slice(0,10).map(w=>w.eff),backgroundColor:WORKERS.slice(0,10).map(w=>w.eff>=88?'rgba(16,185,129,.65)':w.eff>=75?'rgba(14,165,233,.65)':'rgba(245,158,11,.65)'),borderRadius:3}]},options:{...defaultOpts,scales:{...defaultOpts.scales,x:{...defaultOpts.scales.x,ticks:{...defaultOpts.scales.x.ticks,maxRotation:40}},y:{...defaultOpts.scales.y,min:60,max:100}}}});
+}
+
+function buildQualityCharts(){
+  mkChart('ch-qual',{type:'bar',data:{labels:['Mon','Tue','Wed','Thu','Fri'],datasets:[{label:'Passed',data:[14,12,16,11,15],backgroundColor:'rgba(16,185,129,.65)',stack:'a',borderRadius:3},{label:'Rework',data:[3,4,2,5,3],backgroundColor:'rgba(249,115,22,.65)',stack:'a',borderRadius:0},{label:'Rejected',data:[1,2,1,2,0],backgroundColor:'rgba(239,68,68,.65)',stack:'a',borderRadius:0}]},options:{...defaultOpts,plugins:{legend:{display:true,labels:{color:CHG.color,font:{size:9},boxWidth:8}}}}});
+  mkChart('ch-defects',{type:'bar',data:{labels:['Dim. Deviation','Surface Defect','Weld Crack','Missing Hole','Incorrect Bend','Burr'],datasets:[{data:[12,8,6,4,3,2],backgroundColor:'rgba(239,68,68,.6)',borderRadius:3}]},options:{...defaultOpts,indexAxis:'y'}});
+  mkChart('ch-defect-station',{type:'bar',data:{labels:['CNC Bending','Welding','Grinding','Laser Cut','Drilling'],datasets:[{data:[12,9,7,4,3],backgroundColor:['rgba(249,115,22,.65)','rgba(249,115,22,.65)','rgba(239,68,68,.65)','rgba(14,165,233,.65)','rgba(16,185,129,.65)'],borderRadius:3}]},options:{...defaultOpts}});
+}
+
+// ── WORK ORDERS TABLE ──────────────────────────────────────────────────────────
+function renderWOTable(){
+  const q=(document.getElementById('wo-search')||{}).value?.toLowerCase()||'';
+  const sf=(document.getElementById('wo-status')||{}).value||'';
+  const rows=WOS.filter(w=>(sf===''||w.status===sf)&&(w.id.toLowerCase().includes(q)||w.part.toLowerCase().includes(q)||w.pallet.toLowerCase().includes(q)));
+  const canAct=can(currentRole,'change_priority');
+  document.getElementById('wo-tbody').innerHTML=rows.map(w=>`<tr onclick="openWODetail('${w.id}')" style="cursor:pointer">
+    <td style="color:#0EA5E9;font-weight:700;font-family:monospace">${w.id}</td>
+    <td style="color:var(--oz-text)">${w.part}</td>
+    <td>${w.project}</td>
+    <td>${w.station}</td>
+    <td style="font-family:monospace;color:#F59E0B">${w.pallet}</td>
+    <td style="font-family:monospace">${w.shelf}</td>
+    <td>${w.prevSt}</td>
+    <td>${w.nextSt}</td>
+    <td>${prog(w.progress,SC[w.status])}</td>
+    <td>${bdg(w.status)}</td>
+    <td><span style="color:${w.pri==='High'?'#EF4444':w.pri==='Medium'?'#F59E0B':'#6E7681'};font-weight:700;font-size:10px">${w.pri}</span></td>
+    <td><span style="color:${w.delay>0?'#EF4444':'#10B981'};font-family:monospace;font-size:10px">${w.delay>0?'+'+w.delay+'h':'—'}</span></td>
+  </tr>`).join('');
+}
+
+function openWODetail(id){
+  selectedWO=WOS.find(w=>w.id===id);
+  showPage('wodetail');
+}
+
+function renderWODetail(){
+  if(!selectedWO){document.getElementById('wo-detail-inner').innerHTML='<div style="color:var(--oz-muted);margin-top:40px;text-align:center">Select a work order from the Work Orders page.</div>';return;}
+  const w=selectedWO;
+  const hideW=['top_management'].includes(currentRole);
+  document.getElementById('wo-detail-inner').innerHTML=`
+    <div class="g2" style="margin-bottom:12px">
+      <div class="card">
+        <div class="lbl" style="margin-bottom:10px">Work Order Information</div>
+        <div class="g3">
+          ${[['Work Order',w.id,'monospace'],['Batch',w.batch,'monospace'],['SAP Ref',w.sap,'monospace'],['Part',w.part,''],['Project',w.project,''],['Quantity',w.qty,'monospace']].map(([l,v,f])=>`<div><div class="lbl">${l}</div><div style="font-size:12px;color:var(--oz-text);font-weight:600;margin-top:2px;font-family:${f||'inherit'}">${v}</div></div>`).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <div class="lbl" style="margin-bottom:10px">Batch Location & Movement</div>
+        ${[['Current Station',w.station],['Current Pallet',w.pallet],['Current Shelf/Rack',w.shelf],['Physical Location',w.location],['Previous Station',w.prevSt],['Next Station',w.nextSt],['Line Position','After '+w.prevSt+' / Before '+w.nextSt],['Movement Status',w.moveStatus]].map(([l,v])=>`<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(33,41,58,.5);font-size:10px"><span style="color:var(--oz-muted)">${l}</span><span style="color:var(--oz-text);font-weight:600;font-family:monospace;font-size:10px;max-width:200px;text-align:right">${v}</span></div>`).join('')}
+        <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center"><span style="color:var(--oz-muted);font-size:10px">Status</span>${bdg(w.status)}</div>
+        <div style="margin-top:5px;display:flex;justify-content:space-between"><span style="color:var(--oz-muted);font-size:10px">Total Delay</span><span style="color:${w.delay>0?'#EF4444':'#10B981'};font-weight:700;font-family:monospace;font-size:11px">${w.delay>0?'+'+w.delay+'h':'On Time'}</span></div>
+        ${can(currentRole,'change_priority')?`<button class="btn btn-r" style="width:100%;margin-top:8px">🔺 Escalate This Order</button>`:''}
+      </div>
+    </div>
+    ${w.tl?.length?`<div class="card">
+      <div class="lbl" style="margin-bottom:10px">Operation Timeline — Planned vs Actual</div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>Step</th><th>Plan Start</th><th>Plan End</th><th>Actual Start</th><th>Actual End</th><th>Delay</th><th>Machine</th><th>Worker</th><th>Status</th><th>Reason</th></tr></thead>
+        <tbody>${w.tl.map(t=>`<tr>
+          <td style="color:var(--oz-text);font-weight:600">${t.step}</td>
+          <td style="font-family:monospace">${t.ps}</td><td style="font-family:monospace">${t.pe}</td>
+          <td style="font-family:monospace;color:var(--oz-text)">${t.as||'—'}</td>
+          <td style="font-family:monospace;color:var(--oz-text)">${t.ae||'—'}</td>
+          <td style="font-family:monospace;font-weight:700;color:${t.delay>0?'#EF4444':'#10B981'}">${t.delay>0?'+'+t.delay+'min':'—'}</td>
+          <td>${t.machine}</td>
+          <td style="color:${hideW?'var(--oz-sub)':'var(--oz-sub)'}">${hideW?'— Protected —':t.worker}</td>
+          <td>${bdg(t.status)}</td>
+          <td style="color:#F97316;font-size:10px;max-width:160px">${t.reason||'—'}</td>
+        </tr>`).join('')}</tbody>
+      </table></div>
+    </div>`:''}
+  `;
+}
+
+// ── WORKFLOW MAP ────────────────────────────────────────────────────────────────
+function renderWorkflow(){
+  const myStation=ROLES[currentRole]?.station;
+  const el=document.getElementById('wf-stations');
+  if(!el)return;
+  el.innerHTML=STATIONS.map((st,i)=>{
+    const isMine=myStation===st.name;
+    const c=st.status==='Delayed'?'#EF4444':st.status==='Overloaded'?'#F97316':'#10B981';
+    return`<div style="display:flex;align-items:center">${i>0?`<div style="color:#0EA5E9;font-size:16px;padding:0 3px;font-weight:700;flex-shrink:0">→</div>`:''}<div onclick="showWFDetail('${st.name}')" style="cursor:pointer;background:${isMine?'rgba(249,115,22,.08)':'var(--oz-card)'};border:2px solid ${isMine?'#F97316':c};border-radius:7px;padding:10px 7px;min-width:88px;text-align:center;transition:all .2s">
+      <div style="font-size:8px;color:var(--oz-sub);margin-bottom:2px">ST ${i+1}</div>
+      <div style="font-size:10px;font-weight:700;color:${isMine?'#F97316':'var(--oz-text)'};margin-bottom:4px;line-height:1.2">${st.name}</div>
+      <div style="background:${c}18;color:${c};border-radius:3px;padding:1px 5px;font-size:8px;font-weight:700;margin-bottom:5px">${st.status.toUpperCase()}</div>
+      <div style="display:flex;justify-content:space-around;margin-bottom:3px">
+        <div style="text-align:center"><div style="font-size:12px;font-weight:700;color:#0EA5E9;font-family:monospace">${st.active}</div><div style="font-size:7px;color:var(--oz-sub)">Active</div></div>
+        <div style="text-align:center"><div style="font-size:12px;font-weight:700;color:#EF4444;font-family:monospace">${st.delayed}</div><div style="font-size:7px;color:var(--oz-sub)">Delay</div></div>
+        <div style="text-align:center"><div style="font-size:12px;font-weight:700;color:#F59E0B;font-family:monospace">${st.queue}</div><div style="font-size:7px;color:var(--oz-sub)">Queue</div></div>
+      </div>
+      <div style="font-size:8px;color:var(--oz-sub)">⏱ ${st.avgWait}min</div>
+      <div style="font-size:8px;color:var(--oz-sub);margin-top:2px">${st.supervisor.split(' ')[0]}</div>
+      ${isMine?`<div style="font-size:7px;color:#F97316;font-weight:700;margin-top:2px">YOUR STATION</div>`:''}
+    </div></div>`;
+  }).join('');
+}
+function showWFDetail(name){
+  const st=STATIONS.find(s=>s.name===name);
+  const el=document.getElementById('wf-detail');
+  if(!el||!st)return;
+  const c=st.status==='Delayed'?'#EF4444':st.status==='Overloaded'?'#F97316':'#10B981';
+  el.innerHTML=`<div class="card" style="border:1px solid ${c}40;margin-bottom:14px">
+    <div style="font-weight:700;color:var(--oz-text);margin-bottom:10px">${st.name} — Station Detail</div>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px">
+      ${[['Supervisor',st.supervisor],['Status',null,st.status],['Active',st.active],['Delayed',st.delayed],['Queue',st.queue],['Avg Wait',st.avgWait+' min']].map(([l,v,b])=>`<div><div class="lbl">${l}</div><div style="margin-top:2px">${b?bdg(b):`<span style="font-size:12px;font-weight:700;color:var(--oz-text)">${v}</span>`}</div></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+// ── STATION DASHBOARD ──────────────────────────────────────────────────────────
+function renderStationPage(){
+  const myStation=ROLES[currentRole]?.station;
+  const sel=document.getElementById('st-selector');
+  if(sel){
+    if(!myStation){
+      sel.innerHTML=['Laser Cutting','CNC Bending','Welding','Drilling','Machining','Grinding'].map(s=>`<button onclick="switchStation('${s}')" class="btn ${activeSt===s?'btn-a':'btn-mu'}" style="${activeSt===s?'border-color:#0EA5E9':''}">${s}</button>`).join('');
+    } else {
+      sel.innerHTML=`<div style="background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.2);border-radius:5px;padding:6px 12px;font-size:10px;color:#F97316">👷 Assigned Station: <strong>${myStation}</strong> — You can only manage this station</div>`;
+      activeSt=myStation;
+    }
+  }
+  renderStationContent();
+}
+function switchStation(s){activeSt=s;renderStationPage();}
+function renderStationContent(){
+  const st=STATIONS.find(s=>s.name===activeSt);
+  const stWOs=WOS.filter(w=>w.station===activeSt).slice(0,4);
+  const stWorkers=WORKERS.filter(w=>w.station===activeSt);
+  const el=document.getElementById('st-content');
+  if(!el||!st)return;
+  const c=st.status==='Delayed'?'#EF4444':st.status==='Overloaded'?'#F97316':'#10B981';
+  el.innerHTML=`
+    <div class="g3" style="margin-bottom:12px">
+      <div class="kpi"><div class="kpi-bar" style="background:#0EA5E9"></div><div style="padding-left:8px"><div class="lbl">Active Batches</div><div class="kpi-val">${st.active}</div></div></div>
+      <div class="kpi"><div class="kpi-bar" style="background:#EF4444"></div><div style="padding-left:8px"><div class="lbl">Delayed</div><div class="kpi-val">${st.delayed}</div></div></div>
+      <div class="kpi"><div class="kpi-bar" style="background:#F59E0B"></div><div style="padding-left:8px"><div class="lbl">Queue</div><div class="kpi-val">${st.queue}</div></div></div>
+    </div>
+    <div class="g2" style="margin-bottom:12px">
+      <!-- WOs panel -->
+      <div class="card">
+        <div class="lbl" style="margin-bottom:10px">Station Work Orders — ${activeSt}</div>
+        ${stWOs.map(w=>`<div class="card-sm" style="margin-bottom:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <span style="color:#0EA5E9;font-family:monospace;font-weight:700;font-size:11px">${w.id}</span>${bdg(w.status)}
+          </div>
+          <div style="font-size:11px;color:var(--oz-text);margin-bottom:2px">${w.part} — ${w.qty} pcs</div>
+          <div style="font-size:9px;color:var(--oz-sub);margin-bottom:6px">Pallet: <span style="color:#F59E0B;font-family:monospace">${w.pallet}</span> · Shelf: <span style="font-family:monospace">${w.shelf}</span> · ${w.location}</div>
+          <div style="font-size:9px;color:var(--oz-sub);margin-bottom:8px">Prev: ${w.prevSt} → <strong style="color:var(--oz-text)">${activeSt}</strong> → Next: ${w.nextSt}</div>
+          ${can(currentRole,'start_op')?`
+            <div style="display:flex;gap:5px;margin-bottom:6px">
+              <button class="btn btn-g">▶ Start</button>
+              <button class="btn btn-or" onclick="showHoldDropdown('${w.id}')">⏸ Hold</button>
+              <button class="btn btn-a">✓ Finish</button>
+              <button class="btn btn-am" onclick="showAssignModal('${w.id}')">👤 Assign Worker</button>
+            </div>
+            <div id="hold-${w.id}" style="display:none;background:rgba(249,115,22,.06);border:1px solid rgba(249,115,22,.25);border-radius:5px;padding:9px;margin-top:5px">
+              <div style="font-size:10px;color:#F97316;font-weight:700;margin-bottom:6px">Hold Reason:</div>
+              <select style="margin-bottom:6px"><option value="">— Select reason —</option>${DELAY_REASONS.map(r=>`<option>${r}</option>`).join('')}</select>
+              <textarea placeholder="Supervisor note — will be recorded in audit log..." style="height:50px;resize:none;margin-bottom:6px"></textarea>
+              <div style="font-size:9px;color:var(--oz-muted);background:var(--oz-surface);border-radius:4px;padding:5px 8px">📋 This action will be recorded in the audit log with timestamp, user, and reason.</div>
+            </div>
+          `:`<div style="font-size:10px;color:var(--oz-sub);font-style:italic">View only — no execution permissions</div>`}
+        </div>`).join('')}
+      </div>
+      <!-- Workers panel -->
+      <div>
+        <div class="card" style="margin-bottom:10px">
+          <div class="lbl" style="margin-bottom:10px">Assigned Workers — ${activeSt}</div>
+          ${stWorkers.map(w=>`<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(33,41,58,.5)">
+            <div style="width:28px;height:28px;background:rgba(14,165,233,.12);border:1px solid rgba(14,165,233,.3);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#0EA5E9;flex-shrink:0">${w.name.split(' ').map(n=>n[0]).join('')}</div>
+            <div style="flex:1"><div style="font-size:11px;font-weight:600;color:var(--oz-text)">${w.name}</div><div style="font-size:9px;color:var(--oz-sub)">${w.shift} Shift · ${w.tasks} tasks today</div></div>
+            <div style="text-align:right"><div style="font-size:12px;font-weight:700;font-family:monospace;color:${w.eff>=88?'#10B981':w.eff>=75?'#0EA5E9':'#F59E0B'}">${w.eff}%</div><div style="font-size:8px;color:var(--oz-sub)">efficiency</div></div>
+          </div>`).join('')}
+        </div>
+        <div class="card">
+          <div class="lbl" style="margin-bottom:8px">Station Info</div>
+          <div style="font-size:11px;color:var(--oz-text);font-weight:600">${st.supervisor}</div>
+          <div style="font-size:10px;color:var(--oz-sub)">Supervisor · Morning Shift</div>
+          <hr style="border:none;border-top:1px solid var(--oz-border);margin:8px 0">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:10px;color:var(--oz-sub)">Status</span>${bdg(st.status)}
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:5px">
+            <span style="font-size:10px;color:var(--oz-sub)">Avg Wait Time</span>
+            <span style="font-size:14px;font-weight:700;color:${st.avgWait>60?'#EF4444':st.avgWait>30?'#F59E0B':'#10B981'};font-family:monospace">${st.avgWait} min</span>
+          </div>
+          ${can(currentRole,'assign_location')?`
+            <hr style="border:none;border-top:1px solid var(--oz-border);margin:8px 0">
+            <div class="lbl" style="margin-bottom:5px">Assign Output Location</div>
+            <input placeholder="e.g. WLD-SHELF-05" style="margin-bottom:6px">
+            <button class="btn btn-g" style="width:100%">📦 Assign & Notify Next Station</button>
+          `:''}
+        </div>
+      </div>
+    </div>
+  `;
+}
+function showHoldDropdown(id){const el=document.getElementById('hold-'+id);if(el)el.style.display=el.style.display==='none'?'block':'none';}
+function showAssignModal(woId){
+  const w=WOS.find(x=>x.id===woId);
+  const stWorkers=WORKERS.filter(x=>x.station===activeSt);
+  const m=document.getElementById('assign-modal')||document.createElement('div');
+  m.id='assign-modal';
+  m.style.cssText='position:absolute;inset:0;background:rgba(0,0,0,.75);z-index:500;display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto';
+  m.innerHTML=`<div style="background:var(--oz-surface);border:1px solid var(--oz-border);border-radius:10px;max-width:480px;width:100%;padding:20px;margin-top:20px">
+    <div style="font-weight:700;color:var(--oz-text);margin-bottom:12px">Assign Worker — ${woId}</div>
+    <div style="font-size:11px;color:var(--oz-sub);margin-bottom:12px">${w?w.part+' — '+w.qty+' pcs':''}</div>
+    <div class="form-row"><label class="lbl">Assign to Worker</label><select>${stWorkers.map(wk=>`<option>${wk.name}</option>`).join('')}</select></div>
+    <div class="form-row"><label class="lbl">Quantity to Assign</label><input type="number" value="80" style="width:120px"></div>
+    <div class="form-row"><label class="lbl">Operation</label><input value="Welding" style="width:200px"></div>
+    <div class="form-row"><label class="lbl">Expected Time</label><input value="45 min" style="width:120px"></div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn btn-g" onclick="confirmAssign()" style="flex:1">✓ Confirm Assignment</button>
+      <button class="btn btn-mu" onclick="closeAssign()">Cancel</button>
+    </div>
+    <div id="assign-success" style="display:none;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:5px;padding:8px 12px;margin-top:8px;font-size:11px;color:#10B981">✓ Task assigned successfully and recorded in audit log.</div>
+  </div>`;
+  document.getElementById('root').appendChild(m);
+}
+function confirmAssign(){document.getElementById('assign-success').style.display='block';setTimeout(closeAssign,2000);}
+function closeAssign(){const m=document.getElementById('assign-modal');if(m)m.remove();}
+
+// ── WORKER DASHBOARD ──────────────────────────────────────────────────────────
+function renderWorkerDashboard(){
+  const worker=WORKERS.find(w=>w.station==='Welding'&&w.taskList.length>0)||WORKERS[4];
+  const finished=worker.tasks>worker.taskList.length?worker.tasks-worker.taskList.length-1:2;
+  const pending=worker.taskList.filter(t=>t.status==='Pending').length;
+  const inprog=worker.taskList.filter(t=>t.status==='In Progress').length;
+  const el=document.getElementById('worker-content');
+  if(!el)return;
+  el.innerHTML=`
+    <div class="sh">My Tasks</div>
+    <div class="sh-sub">Your assigned work for this shift — start, hold, or finish each task</div>
+    <!-- Worker Info -->
+    <div class="card" style="margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div style="width:44px;height:44px;background:rgba(14,165,233,.12);border:1px solid rgba(14,165,233,.3);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#0EA5E9">${worker.name.split(' ').map(n=>n[0]).join('')}</div>
+        <div style="flex:1">
+          <div style="font-size:14px;font-weight:700;color:var(--oz-text)">${worker.name}</div>
+          <div style="font-size:10px;color:var(--oz-sub)">${worker.station} Station · ${worker.shift} Shift · Supervisor: Omar Fathy</div>
+        </div>
+        <div class="g4" style="gap:8px">
+          <div style="text-align:center"><div style="font-size:16px;font-weight:700;color:#10B981;font-family:monospace">${finished}</div><div style="font-size:8px;color:var(--oz-sub)">Finished</div></div>
+          <div style="text-align:center"><div style="font-size:16px;font-weight:700;color:#0EA5E9;font-family:monospace">${inprog}</div><div style="font-size:8px;color:var(--oz-sub)">In Progress</div></div>
+          <div style="text-align:center"><div style="font-size:16px;font-weight:700;color:#F59E0B;font-family:monospace">${pending}</div><div style="font-size:8px;color:var(--oz-sub)">Pending</div></div>
+          <div style="text-align:center"><div style="font-size:16px;font-weight:700;color:#F97316;font-family:monospace">0</div><div style="font-size:8px;color:var(--oz-sub)">On Hold</div></div>
+        </div>
+      </div>
+    </div>
+    <!-- Task list -->
+    ${worker.taskList.map((t,i)=>`
+      <div class="card" style="margin-bottom:10px;border:1px solid ${t.status==='In Progress'?'rgba(14,165,233,.3)':'var(--oz-border)'}">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div>
+            <span style="color:#0EA5E9;font-family:monospace;font-weight:700;font-size:12px">${t.wo}</span>
+            <span style="color:var(--oz-sub);font-size:11px;margin-left:8px">/ ${t.batch}</span>
+          </div>
+          ${bdg(t.status)}
+        </div>
+        <div class="g2" style="margin-bottom:10px;gap:8px">
+          <div class="card-sm"><div class="lbl">Part Name</div><div style="font-size:11px;font-weight:600;color:var(--oz-text)">${t.part}</div></div>
+          <div class="card-sm"><div class="lbl">Qty Assigned</div><div style="font-size:14px;font-weight:700;color:#0EA5E9;font-family:monospace">${t.qty} pcs</div></div>
+          <div class="card-sm"><div class="lbl">Operation</div><div style="font-size:11px;color:var(--oz-text)">${t.op}</div></div>
+          <div class="card-sm"><div class="lbl">Expected Time</div><div style="font-size:11px;font-weight:600;color:#F59E0B">${t.time}</div></div>
+          <div class="card-sm"><div class="lbl">Current Pallet</div><div style="font-size:11px;font-family:monospace;color:#F59E0B">${t.pallet}</div></div>
+          <div class="card-sm"><div class="lbl">Current Shelf</div><div style="font-size:11px;font-family:monospace">${t.shelf}</div></div>
+          <div class="card-sm" style="grid-column:span 2"><div class="lbl">Required Tool / Fixture</div><div style="font-size:11px;font-weight:600;color:var(--oz-text)">${t.tool}</div></div>
+        </div>
+        <div class="card-sm" style="background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2);margin-bottom:10px">
+          <div style="font-size:9px;color:#EF4444;font-weight:700;margin-bottom:3px">SAFETY NOTE</div>
+          <div style="font-size:10px;color:var(--oz-text)">${t.safety}</div>
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:6px">
+          <button class="btn btn-g" style="flex:1">▶ Start Task</button>
+          <button class="btn btn-or" onclick="toggleWorkerHold('whold-${i}')" style="flex:1">⏸ Hold Task</button>
+          <button class="btn btn-a" style="flex:1">✓ Finish Task</button>
+          <button class="btn btn-mu" onclick="toggleWorkerHold('wrep-${i}')" style="flex:1">⚠ Report Issue</button>
+        </div>
+        <div id="whold-${i}" style="display:none;background:rgba(249,115,22,.06);border:1px solid rgba(249,115,22,.2);border-radius:5px;padding:8px;margin-top:5px">
+          <div class="lbl" style="margin-bottom:5px">Hold Reason:</div>
+          <select style="margin-bottom:6px"><option value="">— Select issue —</option>${['Missing material','Missing tool','Missing fixture','Machine issue','Waiting supervisor','Quality concern','Other'].map(r=>`<option>${r}</option>`).join('')}</select>
+        </div>
+        <div id="wrep-${i}" style="display:none;background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2);border-radius:5px;padding:8px;margin-top:5px">
+          <div class="lbl" style="margin-bottom:5px">Describe the issue:</div>
+          <textarea placeholder="Describe the problem — this will be sent to your supervisor..." style="height:55px;resize:none"></textarea>
+        </div>
+      </div>
+    `).join('')}
+    <div style="background:rgba(110,118,129,.08);border:1px solid var(--oz-border);border-radius:5px;padding:8px 12px;font-size:10px;color:var(--oz-sub);text-align:center;margin-top:4px">
+      🔒 Analytics, reports, management views, other workers' data and machine performance are not accessible from the Worker role.
+    </div>
+  `;
+}
+function toggleWorkerHold(id){const el=document.getElementById(id);if(el)el.style.display=el.style.display==='none'?'block':'none';}
+
+// ── MATERIAL TABLE ─────────────────────────────────────────────────────────────
+function renderMaterialTable(){
+  const gaps=[95,30,62,80,0,45,0,0,110,20,0,0];
+  const fst=['10:05','09:20','09:45','10:35','—','09:00','—','—','—','08:55','—','—'];
+  document.getElementById('mat-tbody').innerHTML=WOS.slice(0,10).map((w,i)=>{const g=gaps[i];return`<tr>
+    <td style="color:#0EA5E9;font-family:monospace;font-weight:700">${w.batch}</td>
+    <td style="font-family:monospace">${w.id}</td>
+    <td style="color:var(--oz-text)">${w.part}</td>
+    <td style="font-family:monospace;color:#F59E0B">${w.pallet}</td>
+    <td style="font-family:monospace">${w.shelf}</td>
+    <td style="max-width:140px;font-size:10px">${w.location}</td>
+    <td>${w.station}</td>
+    <td>${w.prevSt}</td>
+    <td>${w.nextSt}</td>
+    <td style="font-family:monospace">08:15</td>
+    <td style="font-family:monospace">${fst[i]}</td>
+    <td style="font-weight:700;font-family:monospace;color:${g>60?'#EF4444':g>30?'#F59E0B':'#10B981'}">${g?g+' min':'—'}</td>
+    <td>${bdg(w.status)}</td>
+  </tr>`;}).join('');}
+
+// ── QC ─────────────────────────────────────────────────────────────────────────
+function renderQualityPage(){
+  const batches=WOS.filter(w=>['Waiting Quality','Rework Required','Approved'].includes(w.status));
+  document.getElementById('qc-count').textContent=batches.filter(b=>b.status==='Waiting Quality').length;
+  const qp=document.getElementById('qc-queue-panel');
+  if(qp)qp.innerHTML=`<div class="card"><div class="lbl" style="margin-bottom:10px">Inspection Queue</div>${batches.map(w=>`
+    <div class="card-sm" style="margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="color:#0EA5E9;font-family:monospace;font-weight:700;font-size:12px">${w.id}</span>${bdg(w.status)}</div>
+      <div style="font-size:11px;color:var(--oz-text);margin-bottom:2px">${w.part} — ${w.qty} pcs</div>
+      <div style="font-size:9px;color:var(--oz-sub);margin-bottom:4px">Pallet: <span style="font-family:monospace;color:#F59E0B">${w.pallet}</span> · ${w.shelf} · ${w.project}</div>
+      <div style="font-size:9px;color:var(--oz-sub);margin-bottom:8px">From: ${w.prevSt} → <strong>QC</strong> → ${w.nextSt}</div>
+      ${can(currentRole,'approve_quality')?`<div style="display:flex;gap:5px">
+        <button class="btn btn-g" style="flex:1">✓ Approve</button>
+        <button class="btn btn-or" onclick="openQCModal('rework','${w.id}')" style="flex:1">↩ Rework</button>
+        <button class="btn btn-r" onclick="openQCModal('reject','${w.id}')" style="flex:1">✗ Reject</button>
+      </div>`:`<div style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:4px;padding:5px 9px;font-size:10px;color:#EF4444">🔒 Quality decisions require Quality Supervisor role</div>`}
+    </div>`).join('')}</div>`;
+  const fp=document.getElementById('qc-form-panel');
+  if(fp)fp.innerHTML=can(currentRole,'approve_quality')?`<div class="card"><div class="lbl" style="margin-bottom:8px">Quick Approval Notes</div><div class="form-row"><label class="lbl">Defect Category</label><select><option value="">— Select defect —</option>${DEFECTS.map(d=>`<option>${d}</option>`).join('')}</select></div><div class="form-row"><label class="lbl">Notes</label><textarea style="height:60px;resize:none" placeholder="Inspection notes..."></textarea></div></div>`:`<div class="card" style="background:rgba(239,68,68,.04);border:1px solid rgba(239,68,68,.2);text-align:center;padding:28px"><div style="font-size:28px;margin-bottom:7px">🔒</div><div style="color:#EF4444;font-weight:700">Quality Actions Restricted</div><div style="color:var(--oz-sub);font-size:10px;margin-top:5px">Approve, Reject, and Rework decisions reserved for Quality Supervisor only.</div></div>`;
+}
+
+function openQCModal(type,woId){
+  const w=WOS.find(x=>x.id===woId);
+  const m=document.getElementById('qcmodal');
+  m.style.display='flex';
+  document.getElementById('qcmodal-inner').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div style="font-weight:700;color:${type==='reject'?'#EF4444':'#F97316'};font-size:13px">${type==='reject'?'✗ Reject Batch':'↩ Request Rework'} — ${woId}</div>
+      <button onclick="document.getElementById('qcmodal').style.display='none'" class="btn btn-mu">✕ Close</button>
+    </div>
+    <div class="g2" style="margin-bottom:10px">
+      <div><div class="lbl">Part Name</div><div style="font-size:12px;color:var(--oz-text)">${w?.part||'—'}</div></div>
+      <div><div class="lbl">Pallet / Shelf</div><div style="font-size:12px;font-family:monospace;color:#F59E0B">${w?.pallet||'—'} / ${w?.shelf||'—'}</div></div>
+    </div>
+    <div class="g2" style="margin-bottom:10px">
+      <div class="form-row"><label class="lbl">Qty Inspected</label><input type="number" value="${w?.qty||0}"></div>
+      <div class="form-row"><label class="lbl">Qty Accepted</label><input type="number" value="${type==='reject'?0:Math.round((w?.qty||0)*0.9)}"></div>
+      <div class="form-row"><label class="lbl">Qty Rejected</label><input type="number" value="${type==='reject'?w?.qty:Math.round((w?.qty||0)*0.1)}"></div>
+      <div class="form-row"><label class="lbl">Qty for Rework</label><input type="number" value="${type==='rework'?Math.round((w?.qty||0)*0.1):0}"></div>
+    </div>
+    <div class="g2" style="margin-bottom:10px">
+      <div class="form-row"><label class="lbl">Defect Type</label><select><option value="">— Select —</option>${DEFECTS.map(d=>`<option>${d}</option>`).join('')}</select></div>
+      <div class="form-row"><label class="lbl">Root Cause</label><select><option value="">— Select —</option>${ROOT_CAUSES.map(r=>`<option>${r}</option>`).join('')}</select></div>
+      <div class="form-row"><label class="lbl">Responsible Station</label><select>${STATIONS.map(s=>`<option>${s.name}</option>`).join('')}</select></div>
+      <div class="form-row"><label class="lbl">Responsible Machine</label><select><option>—</option>${MACHINES.map(m=>`<option>${m.id}</option>`).join('')}</select></div>
+    </div>
+    <div class="form-row"><label class="lbl">Quality Notes</label><textarea style="height:65px;resize:none" placeholder="Describe the quality issue, measurements, observations..."></textarea></div>
+    <div class="form-row"><label class="lbl">Corrective Action Recommendation</label><textarea style="height:50px;resize:none" placeholder="What should be done to prevent recurrence?"></textarea></div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn ${type==='reject'?'btn-r':'btn-or'}" style="flex:1" onclick="document.getElementById('qcmodal').style.display='none'">${type==='reject'?'✗ Confirm Rejection':'↩ Confirm Rework Request'}</button>
+      <button class="btn btn-mu" onclick="document.getElementById('qcmodal').style.display='none'">Cancel</button>
+    </div>
+  `;
+}
+
+// ── REPORTS ────────────────────────────────────────────────────────────────────
+const REPORT_DEFS=[
+  {t:"Executive Production Summary",i:"📊",roles:["system_admin","top_management","production_manager"],status:"Active — Delayed",issue:"4 work orders delayed; on-time rate 68% vs 85% target",impact:"City Bus GB-12 assembly schedule at risk",action:"Immediate resource reallocation to Grinding + WH handover",owner:"Top Management + Production Manager",pri:"High"},
+  {t:"Bottleneck Report",i:"🔴",roles:["system_admin","top_management","production_manager","production_engineer"],status:"Critical — Grinding overloaded",issue:"Grinding station at 98% utilization; 4 batches delayed 4.2h avg",impact:"Downstream QC queue blocked; GB-12 delivery timeline affected",action:"Load balance grinding; reschedule non-urgent batches",owner:"Production Manager + Grinding Supervisor",pri:"High"},
+  {t:"Shortage Report",i:"⚠",roles:["system_admin","production_manager","production_engineer"],status:"Active — Welding fixture shortage",issue:"Welding fixture shortage; 3 WOs on hold 45 min avg",impact:"Welding station utilization reduced by ~35%",action:"Add fixture availability checklist before WO release",owner:"Welding Supervisor + Tool Room",pri:"High"},
+  {t:"Workflow Regularity Report",i:"📈",roles:["system_admin","production_manager","production_engineer"],status:"Irregular — 68% on-time",issue:"68% on-time rate vs 85% target; avg waiting time 35 min between stations",impact:"Cumulative delays compounding across all downstream stations",action:"Review station handover procedures and material flow timing",owner:"Production Engineer",pri:"Medium"},
+  {t:"Plan vs Actual Accuracy",i:"🎯",roles:["system_admin","production_manager","production_engineer"],status:"Below target — 71%",issue:"Plan vs actual accuracy 71% vs 90% target; CNC and Grinding major deviations",impact:"Planning reliability degraded — downstream scheduling unreliable",action:"Review CNC setup times and Grinding capacity assumptions in SAP routing",owner:"Production Engineer + SAP Team",pri:"Medium"},
+  {t:"WH-to-Production Gap Report",i:"🏭",roles:["system_admin","production_manager"],status:"Critical — 95 min avg",issue:"WH-to-production gap 95 min vs 30 min target on 5 batches today",impact:"First-station idle time; production start delayed daily",action:"Assign dedicated forklift during 08:00-10:00 peak handover window",owner:"Warehouse Supervisor + Logistics",pri:"High"},
+  {t:"Machine Utilization Report",i:"⚙",roles:["system_admin","production_manager","production_engineer"],status:"GRD-01 critical — 98%",issue:"GRD-01 at 98% utilization; CNC-B01 at 45% due to maintenance",impact:"Grinding overload blocking flow; CNC-B01 downtime causing cascades",action:"Schedule GRD-01 PM; expedite CNC-B01 maintenance and requalification",owner:"Maintenance + Production Engineer",pri:"Medium"},
+  {t:"Worker Productivity Summary",i:"👤",roles:["system_admin","production_manager"],status:"84% avg efficiency",issue:"W04 (CNC Bending) at 72% — below 75% threshold",impact:"CNC Bending output quality and speed marginally affected",action:"Supervisor coaching session and operation review for W04",owner:"CNC Bending Supervisor",pri:"Low"},
+  {t:"Quality Rework & Rejection",i:"🔍",roles:["system_admin","quality_supervisor","production_manager"],status:"14% rework rate",issue:"Dimensional deviation top defect — CNC Bending responsible station",impact:"42 pcs rejected this week; rework adds 0.5h per batch avg",action:"Review CNC-B01 setup parameters; add dimensional checkpoint post-CNC",owner:"Quality Supervisor + CNC Supervisor",pri:"High"},
+  {t:"Corrective Action Report",i:"✓",roles:["system_admin","quality_supervisor","production_engineer"],status:"3 open actions",issue:"3 corrective actions from last week not yet closed",impact:"Repeat defects likely if root causes not addressed",action:"Close open actions before end of shift — assign to responsible stations",owner:"Production Engineer + Quality Supervisor",pri:"Medium"},
+];
+function renderReports(){
+  const note=document.getElementById('reports-note');
+  if(note){const n=REPORT_DEFS.filter(r=>r.roles.includes(currentRole)).length;note.textContent=`Your role has access to ${n} of ${REPORT_DEFS.length} report types.`;}
+  const grid=document.getElementById('reports-cards');
+  if(!grid)return;
+  grid.innerHTML=REPORT_DEFS.map(r=>{
+    const ok=r.roles.includes(currentRole);
+    const pc={'High':'#EF4444','Medium':'#F59E0B','Low':'#10B981'}[r.pri]||'#6E7681';
+    return`<div class="card" style="opacity:${ok?1:.35};border-left:3px solid ${ok?pc:'var(--oz-border)'};border-radius:0 7px 7px 0">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <div style="display:flex;align-items:center;gap:8px"><span style="font-size:16px">${ok?r.i:'🔒'}</span><span style="font-weight:700;font-size:12px;color:${ok?'var(--oz-text)':'var(--oz-muted)'}">${r.t}</span></div>
+        <span class="tag" style="color:${pc};border-color:${pc}40;background:${pc}10">${r.pri}</span>
+      </div>
+      ${ok?`<div style="font-size:10px;color:var(--oz-sub);margin-bottom:4px"><span style="color:var(--oz-muted);font-weight:600">Status:</span> ${r.status}</div>
+      <div style="font-size:10px;color:var(--oz-sub);margin-bottom:4px"><span style="color:var(--oz-muted);font-weight:600">Issue:</span> ${r.issue}</div>
+      <div style="font-size:10px;color:var(--oz-sub);margin-bottom:4px"><span style="color:var(--oz-muted);font-weight:600">Impact:</span> ${r.impact}</div>
+      <div style="font-size:10px;color:#0EA5E9;margin-bottom:4px"><span style="color:var(--oz-muted);font-weight:600">Action:</span> ${r.action}</div>
+      <div style="font-size:10px;color:var(--oz-sub);margin-bottom:8px"><span style="color:var(--oz-muted);font-weight:600">Owner:</span> ${r.owner}</div>
+      <button class="btn btn-a" style="font-size:10px;padding:4px 10px">Generate Report</button>`:`<div style="font-size:10px;color:#EF4444">Not authorized for your role</div>`}
+    </div>`;
+  }).join('');}
+
+// ── AUDIT ─────────────────────────────────────────────────────────────────────
+function renderAudit(){
+  const q=(document.getElementById('audit-search')||{}).value?.toLowerCase()||'';
+  const rows=AUDIT.filter(e=>!q||e.user.toLowerCase().includes(q)||e.action.toLowerCase().includes(q)||e.wo.toLowerCase().includes(q));
+  const aC=a=>a.includes('Hold')||a.includes('Escalate')?'#F97316':a.includes('Rework')||a.includes('Reject')||a.includes('Alert')?'#EF4444':a.includes('Approve')||a.includes('Finish')||a.includes('Start')||a.includes('Prepared')?'#10B981':'#0EA5E9';
+  document.getElementById('audit-tbody').innerHTML=rows.map(e=>`<tr>
+    <td style="font-family:monospace;white-space:nowrap;font-size:10px">${e.ts}</td>
+    <td style="font-weight:600;color:var(--oz-text)">${e.user}</td>
+    <td style="font-size:10px">${e.role}</td>
+    <td><span style="background:${aC(e.action)}18;color:${aC(e.action)};border:1px solid ${aC(e.action)}40;border-radius:3px;padding:2px 7px;font-size:9px;font-weight:700">${e.action}</span></td>
+    <td style="color:#0EA5E9;font-family:monospace;font-size:10px">${e.wo}</td>
+    <td style="font-family:monospace;font-size:10px">${e.batch}</td>
+    <td style="font-size:10px">${e.station}</td>
+    <td style="font-family:monospace;color:#F59E0B;font-size:10px">${e.pallet}</td>
+    <td>${bdg(e.result)}</td>
+    <td style="max-width:180px;font-size:10px">${e.notes}</td>
+  </tr>`).join('');}
+
+// ── PERMISSIONS ────────────────────────────────────────────────────────────────
+function renderPermTable(tab){
+  permTab=tab;
+  document.getElementById('pt-pages').className=tab==='pages'?'btn btn-a':'btn btn-mu';
+  document.getElementById('pt-actions').className=tab==='actions'?'btn btn-a':'btn btn-mu';
+  const items=tab==='pages'?Object.keys(PAGE_META):Object.keys(ACTION_LABELS);
+  const labels=tab==='pages'?PAGE_META:ACTION_LABELS;
+  const roleList=Object.entries(ROLES);
+  const tbl=document.getElementById('perm-tbl');
+  tbl.querySelector('thead').innerHTML=`<tr><th>${tab==='pages'?'Page':'Action'}</th>${roleList.map(([,r])=>`<th style="text-align:center"><div style="font-size:11px">${r.icon||r.label[0]}</div><div style="font-size:8px;color:${r.color};white-space:nowrap">${r.label.split(' ').slice(0,2).join(' ')}</div></th>`).join('')}</tr>`;
+  tbl.querySelector('tbody').innerHTML=items.map((item,i)=>`<tr style="background:${i%2?'rgba(33,41,58,.3)':'transparent'}">
+    <td style="font-size:11px;color:var(--oz-sub)">${labels[item]||item}</td>
+    ${roleList.map(([k])=>{const ok=tab==='pages'?(ROLES[k].pages||[]).includes(item):(ROLES[k].actions||[]).includes(item);return`<td style="text-align:center"><span style="color:${ok?'#10B981':'#21293A'};font-size:${ok?13:11}px">${ok?'✓':'✕'}</span></td>`;}).join('')}
+  </tr>`).join('');}
+
+// ── SETTINGS ─────────────────────────────────────────────────────────────────
+let stTab=0;
+function showStTab(i,btn){
+  stTab=i;
+  document.querySelectorAll('.st-tab-btn').forEach(b=>{b.style.borderBottomColor='transparent';b.style.color='var(--oz-muted)';});
+  if(btn){btn.style.borderBottomColor='#0EA5E9';btn.style.color='#0EA5E9';}
+  renderSettingsTab();
+}
+function renderSettingsTab(){
+  const el=document.getElementById('st-tabs');
+  if(!el)return;
+  if(stTab===0){el.innerHTML=`<div class="g2">${Object.entries(ROLES).map(([k,r])=>`<div class="card" style="border:1px solid ${r.color}25"><div style="display:flex;align-items:center;gap:9px;margin-bottom:8px"><div style="width:30px;height:30px;background:${r.color}18;border:1px solid ${r.color}40;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:${r.color}">${r.icon||r.label[0]}</div><div><div style="font-weight:700;font-size:12px;color:var(--oz-text)">${r.label}</div><div style="font-size:9px;color:var(--oz-muted)">${r.pages.length} pages · ${r.actions.length} actions</div></div></div><button class="btn" style="background:${r.color}18;border:1px solid ${r.color}40;color:${r.color};width:100%;font-size:10px">Edit Permissions</button></div>`).join('')}</div>`;}
+  else if(stTab===1){el.innerHTML=`<div class="card" style="padding:0"><table><thead><tr><th>ID</th><th>Station</th><th>Status</th><th>Utilization</th></tr></thead><tbody>${MACHINES.map(m=>`<tr><td style="color:#0EA5E9;font-family:monospace;font-weight:700">${m.id}</td><td>${m.station}</td><td>${bdg(m.status)}</td><td><div style="display:flex;align-items:center;gap:7px"><div style="background:var(--oz-border);border-radius:99px;height:4px;width:65px;overflow:hidden"><div style="height:100%;width:${m.util}%;background:${m.util>=90?'#EF4444':m.util>=70?'#10B981':'#F59E0B'}"></div></div><span style="font-family:monospace;font-size:10px;color:var(--oz-muted)">${m.util}%</span></div></td></tr>`).join('')}</tbody></table></div>`;}
+  else if(stTab===2){el.innerHTML=`<div class="card" style="padding:0"><table><thead><tr><th>ID</th><th>Name</th><th>Station</th><th>Shift</th><th>Tasks</th><th>Efficiency</th></tr></thead><tbody>${WORKERS.map(w=>`<tr><td style="color:var(--oz-muted);font-family:monospace;font-size:10px">${w.id}</td><td style="color:var(--oz-text);font-weight:600">${w.name}</td><td>${w.station}</td><td>${w.shift}</td><td style="color:#0EA5E9;font-family:monospace">${w.tasks}</td><td style="color:${w.eff>=88?'#10B981':w.eff>=75?'#0EA5E9':'#F59E0B'};font-weight:700;font-family:monospace">${w.eff}%</td></tr>`).join('')}</tbody></table></div>`;}
+  else{el.innerHTML=`<div class="g3">${DELAY_REASONS.map((r,i)=>`<div class="card-sm" style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;color:var(--oz-sub)">${i+1}. ${r}</span></div>`).join('')}</div>`;}
+}
+
+// ── PAGE RENDERER ─────────────────────────────────────────────────────────────
+function renderPage(p){
+  setTimeout(()=>{
+    if(p==='dashboard'){buildDashboardCharts();}
+    if(p==='workflow'){renderWorkflow();buildWorkflowCharts();}
+    if(p==='workorders'){renderWOTable();}
+    if(p==='wodetail'){renderWODetail();}
+    if(p==='station'){renderStationPage();}
+    if(p==='worker'){renderWorkerDashboard();}
+    if(p==='material'){renderMaterialTable();}
+    if(p==='quality'){renderQualityPage();setTimeout(buildQualityCharts,100);}
+    if(p==='analytics'){buildAnalyticsCharts();}
+    if(p==='reports'){renderReports();}
+    if(p==='audit'){renderAudit();}
+    if(p==='permissions'){renderPermTable(permTab);}
+    if(p==='settings'){renderSettingsTab();}
+  },50);
+}
+
+// ── INIT ───────────────────────────────────────────────────────────────────────
+document.getElementById('pg-login').style.display='flex';
+initLogin();
+</script>

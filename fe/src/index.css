@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-oz-bg: #0D1117;
+  --color-oz-surface: #161B22;
+  --color-oz-card: #1C2230;
+  --color-oz-border: #21293A;
+  --color-oz-accent: #0EA5E9;
+  --color-oz-green: #10B981;
+  --color-oz-red: #EF4444;
+  --color-oz-amber: #F59E0B;
+  --color-oz-orange: #F97316;
+  --color-oz-purple: #8B5CF6;
+  --color-oz-text: #E6EDF3;
+  --color-oz-muted: #8B949E;
+  --color-oz-sub: #6E7681;
+  --color-oz-teal: #06B6D4;
+
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "SF Mono", "Cascadia Code", "Fira Code", ui-monospace, monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--color-oz-bg);
+  color: var(--color-oz-text);
+  font-size: 12px;
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+#root {
+  display: block;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-oz-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-oz-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-oz-sub);
+}
+
+::selection {
+  background: rgba(14, 165, 233, 0.3);
+  color: var(--color-oz-text);
+}
+
+.role-card:hover {
+  border-color: var(--role-color);
+}

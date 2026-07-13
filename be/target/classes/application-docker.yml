@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://production-manager-db:5432/production_manager
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+logging:
+  level:
+    root: INFO
+    com.production.manager: INFO
